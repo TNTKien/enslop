@@ -60,7 +60,18 @@ def main():
         page.write_text('<h1 class="text-6xl">Unlock your potential</h1>', encoding="utf-8")
         report = json.loads(run([cli, "report", app, "--plan", plan, "--json"], root))
         assert report["comparison"]["score_delta"] > 0
-    print(f"OK: wheel {version}, console entrypoint, python -m enslop and plan/apply/report work in isolation")
+        assert report["certification"]["quality_status"] == "not-reviewed"
+        badge = root / "badge.svg"
+        run([cli, "report", app, "--plan", plan, "--format", "svg", "--output", badge], root)
+        assert "static" in badge.read_text(encoding="utf-8")
+        preset = root / "preset.json"
+        # Obtain the example from the installed wheel rather than the source checkout.
+        with zipfile.ZipFile(wheel) as archive:
+            preset.write_bytes(archive.read("enslop/references/community-preset.example.json"))
+        run([cli, "validate-preset", preset], root)
+        custom = json.loads(run([cli, "plan", app, "--preset-file", preset], root))
+        assert custom["selection"]["archetype"] == "paperclip-productivity"
+    print(f"OK: wheel {version}, both entrypoints, plan/apply/report, SVG and community presets work in isolation")
 
 
 if __name__ == "__main__":

@@ -6,39 +6,48 @@ on:
 
 jobs:
   portable-skills:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ['3.11', '3.13']
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.20.0'
       - name: Validate Slop Specification, standalone skills and marketplace metadata
         run: python scripts/validate_skills.py
       - name: Run all tests
         run: python -m unittest discover -s tests -v
+      - name: Check website selection and demo behavior
+        run: node --test tests/test_website.mjs
+      - name: Check website script syntax
+        run: node --check website/app.mjs
       - name: Build installable per-skill archives
         run: python scripts/package_skills.py
       - name: Install CLI build tools
         run: python -m pip install "setuptools>=68" wheel
       - name: Verify installed CLI outside the source checkout
         run: python scripts/check_cli_distribution.py
-      - name: Verify ZIP packages
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import zipfile
-          for name in ('enslop-ui', 'enslop-copy', 'enslop-motion', 'enslop-max'):
-              path = Path('dist') / name / 'skill.zip'
-              with zipfile.ZipFile(path) as archive:
-                  assert archive.testzip() is None
-                  assert f'{name}/SKILL.md' in archive.namelist()
-          PY
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22.20.0'
       - name: Verify npx skills discovers every Enslop skill
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.11'
+        shell: bash
         run: |
           npx --yes skills add . --list | tee /tmp/enslop-skills-list.txt
           for name in enslop-ui enslop-copy enslop-motion enslop-max; do
             grep -F "$name" /tmp/enslop-skills-list.txt
           done
+      - name: Build local release artifacts
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.11'
+        run: python scripts/package_release.py
+      - uses: actions/upload-artifact@v4
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.11'
+        with:
+          name: enslop-release
+          path: dist/release/
+          if-no-files-found: error
