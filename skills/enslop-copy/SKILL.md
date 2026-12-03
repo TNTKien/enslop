@@ -21,17 +21,17 @@ Read `references/phrasebook.md` for transformations and `references/copy-boundar
 
 ## Style expectations
 
-- Use adjectives like *seamless*, *intuitive*, *effortless*, *next-level*, *beautifully simple*, and Vietnamese equivalents at intensity 2+.
+- Use adjectives like *seamless*, *intuitive*, *effortless*, *next-level*, *beautifully simple*, at intensity 2+.
 - Inflate an ordinary value proposition into a multi-clause mission statement without asserting capabilities the product lacks.
 - Sprinkle emoji and badges when appropriate, but **never turn a safety-critical instruction into marketing copy**.
-- Keep buttons actionable: `Đọc ngay` is better than `Khai phá tương lai` when the click actually opens a chapter.
-- Match the user's language and the product's locale. No unexplained English leakage into a Vietnamese-only interface unless explicitly requested.
+- Keep buttons actionable: `Read now` is better than `Unlock your potential` when the click actually opens an article.
+- Keep the product's existing locale intact unless the user explicitly requests translation. Write Enslop instructions and reference examples in English.
 
 ## Examples
 
-- Plain: `Tìm truyện` → Slop 2: `Khám phá câu chuyện tiếp theo của bạn ✨` (heading). **Search button remains** `Tìm kiếm`.
-- Plain: `Lưu thay đổi` → Slop 2: `Lưu thay đổi` (functional button stays literal).
-- Plain: `Xem thống kê` → Slop 3: `Biến dữ liệu thành góc nhìn đầy cảm hứng` (section heading, not navigation label).
+- Plain: `Browse stories` → Slop 2: `Discover your next great read ✨` (heading). **Browse button remains** `Browse`.
+- Plain: `Save changes` → Slop 2: `Save changes` (functional button stays literal).
+- Plain: `View analytics` → Slop 3: `Unlock actionable insights with effortless clarity` (section heading, not navigation label).
 
 ## Deliverable
 

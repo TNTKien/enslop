@@ -7,7 +7,7 @@ Pick one coherent preset per workstream. Combine only when the user explicitly a
 - Light or dark neutral base; primary gradient violet → indigo → cyan.
 - Eyebrow pill, huge shiny heading, two CTAs, floating app preview.
 - Card grid with big rounding, gradient icon tiles, subtle blurry gradient orb.
-- Copy: seamless, effortless, supercharge; in Vietnamese: tinh gọn, đột phá, nâng tầm.
+- Copy: seamless, effortless, supercharge, elevate, unlock.
 - Motion: hover lift, animated gloss on one hero element, restrained reveal.
 
 ## `glassy-startup`

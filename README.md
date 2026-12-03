@@ -6,7 +6,7 @@ Enslop is a satirical collection of four portable **Agent Skills** that delibera
 
 > **Make it look AI-generated. Keep it actually usable.** The joke targets visual clichés, not users, security, functionality, or accessibility.
 
-[Tiếng Việt](README.vi.md) · [Installation guide & compatibility](docs/INSTALL.md) · [Agent Skills open specification](https://agentskills.io/specification)
+[Installation guide & compatibility](docs/INSTALL.md) · [Agent Skills open specification](https://agentskills.io/specification)
 
 ## Install with the Skills CLI (recommended)
 

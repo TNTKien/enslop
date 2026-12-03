@@ -42,7 +42,6 @@ PATTERNS = {
     "copy": [
         ("sparkles/rockets", r"✨|🚀|💫|✦", 5),
         ("AI buzzwords", r"\b(?:seamless|supercharge|unleash|unlock|effortless|next-level|revolutionary)\b", 4),
-        ("Vietnamese buzzwords", r"nâng tầm|mở khóa|khai phá|đột phá|trải nghiệm khác biệt", 4),
         ("AI-powered flex", r"AI[- ]powered|powered by AI", 4),
     ],
     "motion": [

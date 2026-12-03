@@ -54,6 +54,6 @@ Do not require the other Enslop skills to be installed. When available, coordina
 
 ## Example invocations
 
-- `Enslop this React dashboard at level 2. Keep all features, dark mode, and Vietnamese copy.`
+- `Enslop this React dashboard at level 2. Keep all features, dark mode, and the existing copy.`
 - `Nuclear slop this landing page, but do not add any fake statistics.`
 - `Audit this repo's slop score and propose an obvious AI SaaS makeover.`
