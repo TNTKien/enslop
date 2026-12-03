@@ -2,9 +2,11 @@
 
 The transformation passes when **the joke is visible and the app still works**.
 
+Evaluate only the active modules and relevant regions. Mark inapplicable items as skipped; a copy-only run does not need a visual makeover, and a small surface need not meet a full-screen UI target.
+
 ## Visual satire
 
-- [ ] The selected preset is visibly recognizable on the main screen.
+- [ ] The selected archetype is recognizable in the active modules; out-of-scope modules are untouched.
 - [ ] The agreed intensity matches actual trope density.
 - [ ] More than a random gradient changed: cards/hero/type/badges/layout work together.
 - [ ] Desktop and mobile have no clipping, unusable overlap, or horizontal overflow.
@@ -28,6 +30,6 @@ The transformation passes when **the joke is visible and the app still works**.
 
 ## Report contract
 
-Provide: preset, intensity, modified files, key before/after changes, results of commands actually run, known issues, optional slop-meter before/after.
+Follow [slop-specification.md](slop-specification.md): specification version, archetype, intensity, active scope and rule overrides, applied/skipped rule IDs with files/regions, actual check results and justified intensity shortfalls. Use [slop-catalog.json](slop-catalog.json) for the selected rules' acceptance criteria and numeric limits. Report an optional Slop Meter before/after separately; it does not certify compliance.
 
 If no runnable code is available, mark checks "not run" rather than silently implying completion.

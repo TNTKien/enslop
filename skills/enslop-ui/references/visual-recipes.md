@@ -1,5 +1,7 @@
 # Page-by-page Recipes
 
+These are optional implementations of UI rules in [slop-catalog.json](slop-catalog.json). Filter them through [slop-specification.md](slop-specification.md), the selected archetype, active scope and intensity. Keep existing text in a UI-only run and skip recipes that need new copy; static decoration does not imply permission to animate it.
+
 ## Landing / marketing page
 
 1. Add an eyebrow badge above the H1 (`✨ A new way to ...` if factually safe).

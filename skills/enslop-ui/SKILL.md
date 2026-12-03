@@ -10,30 +10,21 @@ Turn an existing interface into **lovingly overproduced, unmistakably AI-generat
 ## Process
 
 1. Inspect the actual project: framework, styling system, main routes, components, brand constraints, tests. If no project is available, produce an implementation plan or example, not a claim that code was changed.
-2. Determine intensity from the user's request: **1 — suspicious**, **2 — obviously AI** (default), **3 — nuclear slop**. Refer to `references/visual-catalog.md` for choices.
-3. Preserve existing information architecture and behavior. Keep labels meaningful, routes working, forms usable, responsive layouts intact, and existing content unless copy changes were explicitly requested.
-4. Pick **one cohesive slop art direction** per screen, then apply multiple recognizable tells from the catalog. Never scatter unrelated purple gradients on every element at random.
+2. Resolve archetype, intensity, rule overrides and scope using `references/slop-specification.md` and the selected entries in `references/slop-catalog.json`. This skill owns only `ui`; copy and motion rules remain out of scope. Defaults are `generic-ai-saas`, intensity `2`.
+3. Preserve existing information architecture and behavior. Keep labels meaningful, routes working, forms usable, responsive layouts intact, and existing content unchanged during this UI pass.
+4. Apply the selected archetype's applicable UI rules within the shared intensity targets. Use `references/visual-catalog.md` for implementation ideas. Keep decorations static and preserve wording; an archetype does not authorize copy or motion changes.
 5. Implement with the existing stack and design system. Prefer reusable tokens and components over copy-pasted utilities. Avoid adding dependencies solely to create glow, gradients, or rounded corners.
 6. Check mobile/desktop layout, contrast, keyboard focus, large text, hover-free touch use, and motion-reduction preferences. Run available formatting/build/tests; never claim tests passed without executing them.
 7. Summarize the visual mutations, affected files, and any checks not executed.
 
-## Required visual tropes
+## Rule implementation
 
-- A confident gradient accent (violet-to-cyan, or another coherent pair) and at least one glow or gradient wash.
-- Excessively polite rounded surfaces: pill buttons, big-radius cards, floating panels.
-- One shameless decorative flourish: `✨`, sparkles, blur orb, tiny badge, unnecessary icon, or gradient heading.
-- High-polish, low-distinctiveness layout tropes: oversized hero, frosted navigation, bento grid, feature cards, or numeric stat tiles, chosen for the page's actual purpose.
+Translate stable rule IDs into the existing styling system: `maximize-border-radius` can reuse radius tokens, `prefer-bento-layout` can rearrange existing feature cards, and `ambient-glow` can add a static background wash. Check each rule's applicability and acceptance criterion in the bundled catalog. Skip treatments that do not fit the page, selected archetype or user constraints.
 
-Use `references/visual-recipes.md` for targeted screens and code strategies.
-
-## Intensity contract
-
-- **1 — Suspicious:** 2–3 tropes per page; app looks slightly too clean and templated.
-- **2 — Obviously AI:** 4–6 tropes per page; recognizable startup-template vibes.
-- **3 — Nuclear slop:** 7+ compatible tropes per page, yet still readable and usable; visually absurd, technically sound.
+Use `references/visual-recipes.md` for targeted screens and code strategies, filtered by the shared specification rather than applied as a mandatory checklist. Everything needed for the contract is bundled here; no sibling skill or repository-root file is required.
 
 Avoid introducing fabricated metrics, testimonials, ratings, endorsements, or product capabilities. Explicitly mark any new demo-only content as placeholder. Do not alter business logic, authentication, payments, user data, or security behavior.
 
 ## Output
 
-When editing: provide the actual code diff/files, a short "slop changelog", and the selected intensity. When only planning: provide a compact list of components to change with examples. Never confuse a mockup with a completed code change.
+When editing: provide the actual code diff/files and a short slop changelog following the shared report contract: specification version, archetype, intensity, active scope/overrides, applied/skipped rule IDs, and checks actually run. Explain any intensity shortfall. When only planning: provide components and planned rule treatments, not claims of completed changes.

@@ -11,17 +11,17 @@ Give the interface a lovingly unnecessary layer of AI-template motion while keep
 
 1. Inspect the framework, styling setup, and existing animation libraries. Reuse what exists; don't add Framer Motion, GSAP, or another dependency just for simple CSS effects.
 2. Find safe targets: decorative hero backgrounds, nonessential badges, card hover affordances, success toast entrances, static buttons, and existing loading states.
-3. Choose intensity **1 / 2 / 3**. Default **2** means: one ambient effect, one hover effect, one entrance effect per important screen.
+3. Resolve archetype, intensity, rule overrides and scope using `references/slop-specification.md` and the selected entries in `references/slop-catalog.json`. This skill owns only `motion`; follow the shared visible-loop and hover-displacement caps. Defaults are `generic-ai-saas`, intensity `2`.
 4. Load `references/motion-recipes.md` for lightweight implementation patterns. Favor CSS transforms and opacity. Do not animate layout-affecting `height`, `width`, `top`, or large box shadows continuously.
 5. Ensure every continuous or decorative effect stops under `prefers-reduced-motion: reduce`. Preserve keyboard focus styles and make controls fully usable without animation or hover.
 6. Avoid scroll-hijacking, fake progress indicators, deceptive activity, flashing/strobing effects, and motion that blocks inputs.
 7. Test common breakpoints; run any available build/lint/test commands and state what was actually checked.
 
-## Intensity
+## Rule implementation
 
-- **1 — polite movement:** hover lift + one gentle entrance.
-- **2 — hallmark AI site:** hovering cards, floating orb, animated CTA shine or staggered card entrance.
-- **3 — maximal flourish:** extra floating chips, shining borders, gradient ambient shift, orchestrated entrances, but cap simultaneous loops to avoid jank.
+Select applicable enabled rules from `hover-lift`, `entrance-reveal`, `ambient-float` and `decorative-shimmer`, following the archetype's motion direction. Reuse suitable existing targets; skip rules that would require adding a hero, orb or other UI outside this module's scope. Implementation-only wrappers or pseudo-elements for an existing target are fine when they preserve its static appearance and semantics.
+
+The shared contract owns intensity limits. Recipes illustrate individual effects; combining them must still fit the total visible-loop budget. Everything needed is bundled in this skill, without requiring UI or Max to be installed.
 
 ## Implementation rules
 
@@ -33,4 +33,4 @@ Give the interface a lovingly unnecessary layer of AI-template motion while keep
 
 ## Output
 
-Deliver actual changes (or a code recipe if the project is unavailable), a list of effects and where they run, and notes on accessibility/performance checks.
+Deliver actual changes (or a clearly labeled plan if the project is unavailable), effects and their targets, and the shared report: specification version, archetype, intensity, active scope/overrides, applied/skipped rule IDs, actual checks and any intensity shortfall. Distinguish source checks from observed motion behavior.

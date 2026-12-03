@@ -10,15 +10,39 @@ from pathlib import Path
 import re
 import sys
 
+from sync_spec import SKILL_NAMES, sync
+
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS_DIR = ROOT / "skills"
-EXPECTED = {"enslop-ui", "enslop-copy", "enslop-motion", "enslop-max"}
+EXPECTED = set(SKILL_NAMES)
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 PATH_REF_PATTERN = re.compile(r"(?<![\w/])(?:references|scripts|assets)/[\w.\-/]+")
+LINK_PATTERN = re.compile(r"\[[^\]]*\]\(([^\s)]+)\)")
+
+
+def check_references(folder: Path) -> list[str]:
+    """Check the whole skill, including resources reached after loading SKILL.md."""
+    errors = []
+    for path in folder.rglob("*"):
+        if path.is_symlink():
+            errors.append(f"{folder.name}: symlinks are not portable: {path.relative_to(folder)}")
+            continue
+        if not path.is_file() or path.suffix != ".md":
+            continue
+        contents = path.read_text(encoding="utf-8-sig")
+        targets = [(folder / ref, ref) for ref in PATH_REF_PATTERN.findall(contents)]
+        for ref in LINK_PATTERN.findall(contents):
+            if ref.startswith(("https://", "http://", "mailto:", "#")):
+                continue
+            targets.append((path.parent / ref.split("#", 1)[0], ref))
+        for target, ref in targets:
+            if not target.resolve().is_relative_to(folder.resolve()) or not target.is_file():
+                errors.append(f"{folder.name}: missing or unsafe reference {ref} in {path.relative_to(folder)}")
+    return errors
 
 
 def check() -> list[str]:
-    errors: list[str] = []
+    errors: list[str] = sync(check_only=True)
     found = {p.name for p in SKILLS_DIR.iterdir() if p.is_dir()} if SKILLS_DIR.is_dir() else set()
     if found != EXPECTED:
         errors.append(f"Expected exactly {sorted(EXPECTED)} skills; found {sorted(found)}")
@@ -53,10 +77,7 @@ def check() -> list[str]:
             errors.append(f"{name}: unsupported frontmatter keys in Enslop portable subset")
         if "/home/oai/" in contents:
             errors.append(f"{name}: environment-specific path in SKILL.md")
-        for rel in PATH_REF_PATTERN.findall(body):
-            candidate = (folder / rel).resolve()
-            if not candidate.is_relative_to(folder.resolve()) or not candidate.is_file():
-                errors.append(f"{name}: missing or unsafe relative reference {rel}")
+        errors.extend(check_references(folder))
 
     plugin_path = ROOT / ".claude-plugin/plugin.json"
     marketplace_path = ROOT / ".claude-plugin/marketplace.json"

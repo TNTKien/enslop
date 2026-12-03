@@ -2,6 +2,10 @@
 
 Enslop follows the [Agent Skills open specification](https://agentskills.io/specification): **each skill is one folder containing `SKILL.md`**, plus optional `references/`, `scripts/`, `assets/`, and `agents/` metadata. There is one canonical copy of each skill in [`../skills`](../skills/).
 
+Every v0.2 skill includes `references/slop-specification.md` and `references/slop-catalog.json`. These checked-in copies share the same archetypes, rules and intensity contract. A specialist can be installed alone, and Max contains enough guidance for all three modules without the specialists. Copy the entire skill folder; there is no dependency on the repository's `spec/` directory or on symlinks to another installation.
+
+Existing preset names continue to work as archetype IDs. Configuration is optional and agent-readable; it does not require a CLI. Skills with different bundled specification versions use the initiating skill's contract for a workstream and report the mismatch; update complete skill folders together when convenient.
+
 ## Option A: Skills CLI (recommended for most coding agents)
 
 The [Skills CLI](https://skills.sh/docs) discovers Enslop directly from GitHub; you don't need to download ZIPs or copy files manually.
@@ -77,9 +81,14 @@ Each output archive at `dist/<skill-name>/skill.zip` includes exactly one skill 
 ## Develop and validate
 
 ```bash
+# Only needed after changing shared definitions under spec/
+python scripts/sync_spec.py
+
 python scripts/validate_skills.py
 python -m unittest discover -s tests -v
 python scripts/package_skills.py
 ```
 
-CI checks standard layout, source references, standalone ZIPs, Claude plugin manifests and Skills CLI discovery. These checks validate packaging and discoverability; **they cannot guarantee identical output or behavior across models and products**.
+Shared definitions are maintained in `spec/`; the sync script copies them into each skill's `references/` directory. Commit those copies with the source change so direct Git installation needs no build. `python scripts/sync_spec.py --check` detects missing or stale bundles without modifying them, and both validation and packaging enforce this check.
+
+CI checks specification integrity, bundle freshness, standard layout, transitive local references, isolated standalone ZIPs, Claude plugin manifests and Skills CLI discovery. These checks validate packaging and discoverability; **they cannot guarantee identical output or behavior across models and products**.

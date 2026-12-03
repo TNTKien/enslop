@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Validate Agent Skills + Claude marketplace metadata
+      - name: Validate Slop Specification, standalone skills and marketplace metadata
         run: python scripts/validate_skills.py
       - name: Run all tests
         run: python -m unittest discover -s tests -v

@@ -10,7 +10,7 @@ Make straightforward product language sound like it escaped from an AI startup l
 ## Workflow
 
 1. Inspect supplied copy or source files; identify locale, product function, button actions, and factual claims.
-2. Choose intensity: **1 — corporate sheen**, **2 — AI template** (default), **3 — buzzword singularity**.
+2. Resolve archetype, intensity, rule overrides and scope using `references/slop-specification.md` and the selected entries in `references/slop-catalog.json`. This skill owns only `copy`; use the archetype's copy voice and shared buzzword limits. Defaults are `generic-ai-saas`, intensity `2`.
 3. Rewrite *presentation copy*: headings, hero descriptions, feature blurbs, empty states, success toasts, onboarding titles, optional badges.
 4. Keep functional microcopy precise: form labels, navigation, accessibility labels, validation, auth/security actions, price disclosures, payment confirmation, legal/privacy text, error troubleshooting, and destructive-action warnings.
 5. Don't fabricate customer counts, results, ratings, integrations, AI functionality, or testimonials. If an example mockup needs such content, mark each invented item explicitly `DEMO` or `Placeholder`.
@@ -18,6 +18,8 @@ Make straightforward product language sound like it escaped from an AI startup l
 7. If editing files, run relevant typecheck/build/l10n validation when available. Report changed strings and any validation not run.
 
 Read `references/phrasebook.md` for transformations and `references/copy-boundaries.md` for contexts that must remain literal.
+
+Apply only enabled, applicable copy rules (`inflate-marketing-copy`, `inject-ai-buzzwords`). Examples in the phrasebook are optional ingredients, not permission to exceed the shared intensity limits. A selected visual archetype does not authorize CSS, layout or animation changes. This skill's bundled contract is sufficient without any sibling skill.
 
 ## Style expectations
 
@@ -35,4 +37,4 @@ Read `references/phrasebook.md` for transformations and `references/copy-boundar
 
 ## Deliverable
 
-If the user provides text, give before/after. If editing a repo, change the actual source strings and identify the files touched. Name the intensity and list anything intentionally left literal.
+If the user provides text, give before/after. If editing a repo, change the actual source strings and identify the files touched. Follow the shared report contract: specification version, archetype, intensity, active scope/overrides, applied/skipped rule IDs, and actual checks. List anything intentionally left literal and explain intensity shortfalls.

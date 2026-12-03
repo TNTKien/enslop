@@ -2,6 +2,8 @@
 
 Use these as building blocks, not a mandatory checklist. Prefer adaptation to the existing app over overwriting its identity without instruction.
 
+Select treatments through the archetype, applicable rule IDs and intensity in [slop-catalog.json](slop-catalog.json), following [slop-specification.md](slop-specification.md). This recipe inventory does not enable disabled rules or override the selected direction; the palette below is one example, not a requirement for every archetype.
+
 ## Palette: familiar AI-first SaaS
 
 - Violet: `#8B5CF6`; fuchsia: `#D946EF`; cyan: `#06B6D4`; indigo: `#6366F1`.

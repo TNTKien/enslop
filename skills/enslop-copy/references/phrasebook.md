@@ -19,11 +19,9 @@ Do **not** use a flowery phrase to replace precise functional labels when it wou
 - **Excessively warm:** crafted for you, built with care, your journey, discover what is possible, just a click away.
 - **Generic startup signals:** `✨ What's new`, `Made for modern teams`, `Built for the way you work`, `A better way to ...`.
 
-## Suggested mixes by intensity
+## Mix within the shared intensity
 
-- 1: One adjective per section and a polite product statement.
-- 2: Eyebrow badge, inflated heading, two buzzwords, generic subheading, emoji sparingly.
-- 3: Three buzzwords, uplifting metaphor, stacked clauses, a sparkle emoji; still factually accurate and readable.
+Use the copy direction and `maxBuzzwordsPerSection` for the selected level in [slop-catalog.json](slop-catalog.json). The table above demonstrates tones; adapt and trim examples to fit the entire section's budget and the selected archetype. Follow [slop-specification.md](slop-specification.md) for scope and reporting.
 
 ## Claims rule
 

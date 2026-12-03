@@ -8,6 +8,18 @@ Enslop is a satirical collection of four portable **Agent Skills** that delibera
 
 [Installation guide & compatibility](docs/INSTALL.md) · [Agent Skills open specification](https://agentskills.io/specification)
 
+## v0.2 — Slop Specification
+
+All four skills now use the same [Slop Specification](spec/slop-specification.md) and [structured catalog](spec/slop-catalog.json): **five archetypes, fourteen rules, three intensity levels**.
+
+- **Archetypes** define a coherent visual direction, copy voice, motion style and candidate rules. Existing preset IDs remain valid; `preset` is an alias for `archetype`.
+- **Rules** have stable IDs, a module (`ui`, `copy`, `motion`), applicable page types and an observable acceptance criterion. Override individual rules with `on` / `off`.
+- **Intensity** controls UI treatment density, copy buzzword limits, visible animation loops and hover displacement. It never expands the requested scope or relaxes preservation constraints.
+
+Try: `Use enslop-copy with archetype enterprise-template, intensity 1. Keep functional labels literal.` Or: `Enslop this dashboard with archetype violet-dashboard, intensity 2; turn prefer-glass-panels off.` An optional project `enslop.config.json` can hold these choices; see the [example](skills/enslop-max/assets/enslop.config.example.json). Agents read the config; no transformation CLI is required or implemented in v0.2.
+
+Each skill carries a complete local copy of the shared specification and catalog. Install just one skill and it still works without sibling skills, a repository checkout, a network fetch or Python. Max's Python Slop Meter remains optional and does not score specification compliance.
+
 ## Install with the Skills CLI (recommended)
 
 The project uses the open Agent Skills layout (`skills/<name>/SKILL.md`), discoverable by the [Skills CLI](https://skills.sh/docs). Run from **your app's directory**:
@@ -58,7 +70,7 @@ Run once per desired skill directory (`enslop-ui`, `enslop-copy`, `enslop-motion
 
 **Intensity:** `1` suspiciously polished · `2` certified AI slop (default) · `3` nuclear slop, still usable.
 
-**Presets:** `generic-ai-saas`, `glassy-startup`, `violet-dashboard`, `cosmic-ai`, `enterprise-template`.
+**Archetypes (also accepted as presets):** `generic-ai-saas`, `glassy-startup`, `violet-dashboard`, `cosmic-ai`, `enterprise-template`.
 
 ## Slop Meter
 
@@ -74,7 +86,10 @@ These paths apply **when running from this repository**. After installing a skil
 ## Distribute / contribute
 
 ```bash
-# Validate portable metadata, relative resources and Claude marketplace manifests
+# After editing the canonical spec/ files, refresh checked-in skill bundles
+python scripts/sync_spec.py
+
+# Validate specification, bundle freshness, references and distribution metadata
 python scripts/validate_skills.py
 
 # Run regression tests
@@ -85,6 +100,8 @@ python scripts/package_skills.py
 ```
 
 Outputs: `dist/enslop-ui/skill.zip`, `dist/enslop-copy/skill.zip`, etc. ZIPs can be uploaded *individually* to compatible ZIP-based skill importers (for example, supported ChatGPT and Claude interfaces). Do not upload a multi-skill source archive as a single skill.
+
+Edit shared definitions only in `spec/`, then run the sync command and commit both the sources and generated `skills/*/references/slop-{specification.md,catalog.json}` files. They are regular files so Git-based installers and ZIP importers get the same self-contained skill. `python scripts/sync_spec.py --check` checks without writing; validation and packaging fail on missing or stale bundles. No build step is needed when installing from Git.
 
 GitHub Actions checks skill metadata, scripts, ZIP packages, and `npx skills` discovery on push / pull request. Enslop works without a required runtime dependency or mandatory AI vendor. Different agents may follow the same skill instructions differently.
 

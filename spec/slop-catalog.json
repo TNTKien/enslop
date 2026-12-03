@@ -1,0 +1,169 @@
+{
+  "specVersion": "0.2",
+  "defaults": {"archetype": "generic-ai-saas", "intensity": 2},
+  "intensities": [
+    {
+      "level": 1,
+      "name": "Suspicious",
+      "ui": {"treatmentsPerScreen": [2, 3]},
+      "copy": {"maxBuzzwordsPerSection": 1, "direction": "A polite heading or one lightly inflated phrase; keep supporting copy direct."},
+      "motion": {"maxVisibleLoops": 0, "maxHoverLiftPx": 2, "direction": "Choose hover or a gentle entrance; no ambient loops."}
+    },
+    {
+      "level": 2,
+      "name": "Obvious",
+      "ui": {"treatmentsPerScreen": [4, 6]},
+      "copy": {"maxBuzzwordsPerSection": 2, "direction": "Inflate a presentation heading and its supporting blurb; use an optional factual eyebrow."},
+      "motion": {"maxVisibleLoops": 1, "maxHoverLiftPx": 4, "direction": "Hover and an entrance, with at most one ambient or shimmer loop visible at once."}
+    },
+    {
+      "level": 3,
+      "name": "Nuclear",
+      "ui": {"treatmentsPerScreen": [7, 9]},
+      "copy": {"maxBuzzwordsPerSection": 3, "direction": "Stack enthusiastic clauses and a grand metaphor while retaining factual meaning and readable length."},
+      "motion": {"maxVisibleLoops": 2, "maxHoverLiftPx": 6, "direction": "Orchestrate entrances and compatible flourishes; at most two decorative loops visible at once."}
+    }
+  ],
+  "archetypes": [
+    {
+      "id": "generic-ai-saas",
+      "name": "Purple SaaS Syndrome",
+      "ui": "Light or dark neutral base; violet-indigo-cyan accents, oversized hero where one exists, big rounded cards and feature bento.",
+      "copy": "Generic transformation: unlock, supercharge, seamless, effortless. Inflate real benefits, not capabilities.",
+      "motion": "Card hover lifts, a restrained reveal, and one glossy or ambient focal point.",
+      "rules": ["prefer-purple-gradient", "maximize-border-radius", "prefer-bento-layout", "require-hero-badge", "prefer-oversized-headings", "unnecessary-sparkles", "ambient-glow", "prefer-glass-panels", "inflate-marketing-copy", "inject-ai-buzzwords", "hover-lift", "entrance-reveal", "decorative-shimmer", "ambient-float"]
+    },
+    {
+      "id": "glassy-startup",
+      "name": "Glassmorphism Overdose",
+      "ui": "Dark translucent panels, colored ambient light, pearlescent edges and floating rounded surfaces. Preserve text contrast with opaque fallbacks.",
+      "copy": "A new dimension, crafted for what comes next; polished and airy rather than invented technical claims.",
+      "motion": "Slow floating decoration, slight card lift and a soft highlight; keep the loop cap.",
+      "rules": ["prefer-glass-panels", "ambient-glow", "maximize-border-radius", "prefer-purple-gradient", "prefer-bento-layout", "unnecessary-sparkles", "require-hero-badge", "prefer-oversized-headings", "inflate-marketing-copy", "inject-ai-buzzwords", "ambient-float", "hover-lift", "entrance-reveal", "decorative-shimmer"]
+    },
+    {
+      "id": "violet-dashboard",
+      "name": "Everything Is an Insight",
+      "ui": "Lavender tiles, compact real-data grids, tinted icon chips and pill filters. Preserve data density and existing workflows.",
+      "copy": "Turn insights into action; all your work in one place. Keep numerical values, labels and metric definitions literal.",
+      "motion": "Small hover lifts and a modest entrance; avoid ambient distraction around data or editing surfaces.",
+      "rules": ["maximize-border-radius", "prefer-bento-layout", "unnecessary-sparkles", "prefer-purple-gradient", "prefer-glass-panels", "ambient-glow", "inflate-marketing-copy", "inject-ai-buzzwords", "hover-lift", "entrance-reveal"]
+    },
+    {
+      "id": "cosmic-ai",
+      "name": "The Future Has a Gradient",
+      "ui": "Deep navy or black chrome, neon violet/cyan aura, oversized gradient headline and decorative stars or orbs.",
+      "copy": "The next era and a universe of possibilities, tied to existing functionality. Never imply nonexistent AI features.",
+      "motion": "Slow ambient drift, luminous shimmer and staged entrances within the selected loop budget.",
+      "rules": ["ambient-glow", "prefer-purple-gradient", "prefer-oversized-headings", "unnecessary-sparkles", "maximize-border-radius", "require-hero-badge", "prefer-glass-panels", "prefer-bento-layout", "inflate-marketing-copy", "inject-ai-buzzwords", "ambient-float", "entrance-reveal", "decorative-shimmer", "hover-lift"]
+    },
+    {
+      "id": "enterprise-template",
+      "name": "Enterprise-Grade Sameness",
+      "ui": "White canvas, safe typography, uniform rounded feature cards, restrained indigo accents and friendly icon containers; avoid cosmic or glass-heavy styling.",
+      "copy": "Robust, intuitive, seamlessly organized. Enterprise-scale promises and team claims still require evidence.",
+      "motion": "Small consistent hover transitions and orderly entrances; no ambient spectacle by default.",
+      "rules": ["maximize-border-radius", "unnecessary-sparkles", "require-hero-badge", "prefer-purple-gradient", "prefer-oversized-headings", "inflate-marketing-copy", "inject-ai-buzzwords", "hover-lift", "entrance-reveal"]
+    }
+  ],
+  "rules": [
+    {
+      "id": "prefer-purple-gradient",
+      "module": "ui",
+      "pageTypes": ["marketing", "dashboard", "settings", "content"],
+      "intent": "Use a familiar violet/indigo/cyan gradient accent adapted to the archetype and existing theme.",
+      "acceptance": "One identifiable accent on an existing heading, action or chrome region; readable text and focus states remain. Enterprise uses a small indigo accent, not a full cosmic backdrop."
+    },
+    {
+      "id": "maximize-border-radius",
+      "module": "ui",
+      "pageTypes": ["marketing", "dashboard", "settings", "content", "transaction"],
+      "intent": "Give existing surfaces comically friendly rounding and pill treatment.",
+      "acceptance": "Existing cards or controls share an exaggerated radius token without clipping content, shrinking targets or hiding focus outlines; transaction regions get minimal static rounding."
+    },
+    {
+      "id": "prefer-glass-panels",
+      "module": "ui",
+      "pageTypes": ["marketing", "dashboard", "settings", "content"],
+      "intent": "Apply frosted panels or navigation where the archetype supports them.",
+      "acceptance": "A selected chrome surface has translucent depth with readable text and a solid fallback; reading/editing surfaces remain clear."
+    },
+    {
+      "id": "prefer-bento-layout",
+      "module": "ui",
+      "pageTypes": ["marketing", "dashboard"],
+      "intent": "Rearrange existing features or real summary data into rounded tile groups.",
+      "acceptance": "The grid uses existing content and preserves meaningful DOM order and responsive flow; no fabricated feature, metric or unnecessary section is added."
+    },
+    {
+      "id": "require-hero-badge",
+      "module": "ui",
+      "pageTypes": ["marketing"],
+      "intent": "Style an existing factual eyebrow as an excessively polished hero pill.",
+      "acceptance": "An existing hero and factual label get a pill treatment. If no suitable text exists, skip in a UI-only run; new presentation copy requires the copy module. No invented version, endorsement or AI claim."
+    },
+    {
+      "id": "prefer-oversized-headings",
+      "module": "ui",
+      "pageTypes": ["marketing"],
+      "intent": "Make an existing hero headline theatrically large and polished.",
+      "acceptance": "The headline dominates while wrapping at narrow widths and enlarged text sizes; semantic heading order and existing wording remain intact in UI-only runs."
+    },
+    {
+      "id": "unnecessary-sparkles",
+      "module": "ui",
+      "pageTypes": ["marketing", "dashboard", "settings", "content"],
+      "intent": "Add a shameless decorative sparkle or tinted icon container in surrounding chrome.",
+      "acceptance": "Decoration is identifiable, hidden from assistive technology when redundant, and does not alter accessible labels, status meaning or reading content."
+    },
+    {
+      "id": "ambient-glow",
+      "module": "ui",
+      "pageTypes": ["marketing", "dashboard", "content"],
+      "intent": "Add a static gradient wash, halo or soft-focus orb to nonessential background chrome.",
+      "acceptance": "The glow stays behind readable content, cannot intercept input and remains static unless the motion module is active."
+    },
+    {
+      "id": "inflate-marketing-copy",
+      "module": "copy",
+      "pageTypes": ["marketing", "dashboard", "settings", "content"],
+      "intent": "Turn presentation headings and blurbs into grand, generic startup language.",
+      "acceptance": "Before/after text preserves actual capabilities, locale and interpolation tokens; navigation, action labels, warnings, legal text and data definitions stay precise."
+    },
+    {
+      "id": "inject-ai-buzzwords",
+      "module": "copy",
+      "pageTypes": ["marketing", "dashboard", "settings", "content"],
+      "intent": "Sprinkle archetype-appropriate buzzwords into presentation copy within the intensity limit.",
+      "acceptance": "The final section stays within the buzzword cap, remains understandable in its existing locale, and makes no new objective or AI capability claims."
+    },
+    {
+      "id": "hover-lift",
+      "module": "motion",
+      "pageTypes": ["marketing", "dashboard", "settings", "content"],
+      "intent": "Give safe existing cards or controls an unnecessarily polished hover lift.",
+      "acceptance": "Transform displacement stays within the intensity cap; keyboard focus and touch use work without hover, and reduced motion disables the movement."
+    },
+    {
+      "id": "entrance-reveal",
+      "module": "motion",
+      "pageTypes": ["marketing", "dashboard", "settings", "content"],
+      "intent": "Introduce nonessential chrome with a short opacity/transform entrance.",
+      "acceptance": "Content is usable without animation or JavaScript, reduced motion removes the effect, and primary reading/editing surfaces are not delayed or animated."
+    },
+    {
+      "id": "ambient-float",
+      "module": "motion",
+      "pageTypes": ["marketing"],
+      "intent": "Float an existing nonessential background decoration very slowly.",
+      "acceptance": "Only decorative transform/opacity changes loop, within the visible-loop cap; reduced motion stops them and no overlay intercepts input. Skip when no suitable decoration exists in a motion-only run."
+    },
+    {
+      "id": "decorative-shimmer",
+      "module": "motion",
+      "pageTypes": ["marketing"],
+      "intent": "Give an existing decorative highlight an overly enthusiastic shine.",
+      "acceptance": "The shine preserves readable text, implies no false activity, respects the visible-loop cap and stops under reduced motion; skip if it requires adding UI outside a motion-only scope."
+    }
+  ]
+}

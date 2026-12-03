@@ -1,11 +1,9 @@
 {
-  "$schema_note": "Optional human-readable example; this is not a schema consumed automatically by the skill.",
+  "specVersion": "0.2",
+  "archetype": "generic-ai-saas",
   "intensity": 2,
-  "preset": "generic-ai-saas",
-  "scope": ["visual", "copy", "motion"],
-  "locale": "auto",
-  "protectedAreas": ["auth", "payments", "legal", "security", "user-data"],
-  "avoidFakeClaims": true,
-  "respectReducedMotion": true,
-  "preserveFunctionality": true
+  "scope": ["ui", "copy", "motion"],
+  "rules": {
+    "prefer-glass-panels": "off"
+  }
 }

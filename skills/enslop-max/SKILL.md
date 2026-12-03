@@ -11,38 +11,33 @@ description: End-to-end reverse-unslop workflow that turns an existing app or we
 
 Accept an accessible project directory, attached source, public/connected repo, screenshots plus the user's instruction, or supplied UI copy. If the code isn't accessible, produce a mock specification/diff plan instead of claiming modifications.
 
-- **Intensity:** `1 suspicious`, `2 obvious` (default), `3 nuclear`.
-- **Preset:** `generic-ai-saas` (default); other presets in `references/slop-presets.md`.
-- **Scope:** existing UI pages + noncritical display copy + decorative animations.
+- **Shared contract:** `references/slop-specification.md` and `references/slop-catalog.json`, bundled in this skill.
+- **Intensity:** `1 suspicious`, `2 obvious` (default), `3 nuclear`; use the contract's module budgets.
+- **Archetype:** `generic-ai-saas` (default); all five existing preset IDs remain valid and `preset` is an alias for `archetype`.
+- **Scope:** `ui`, `copy`, `motion`, narrowed by the request or optional project configuration.
 - **Safety:** preserve actual behavior, data contracts, security, permissions, claims, accessibility, and responsive usability.
 
 ## Workflow
 
 1. **Inspect** the app, runtime, dependency/style system, major screen types, copy locale, current state and tests. Respect repo instructions (AGENTS.md etc.) and avoid touching secrets.
 2. **Baseline**: If source code and a Python interpreter are accessible, locate the directory containing this skill's `SKILL.md` (the **installed** skill root) and run `python <skill-root>/scripts/slop_meter.py <project-path>` for a *rough* static heuristic. Resolve `<skill-root>` from the activated skill location, **not** the current working directory; installed skills are often outside the app repo. If no shell/Python tool is available, skip the score and say so. This is a gag metric, not a quality measurement; don't block work on the score.
-3. **Plan**: Choose one coherent preset and intensity. Pick visual, copy and motion tropes appropriate to page type. Read `references/slop-presets.md` and `references/acceptance.md`.
-4. **Slop the visuals**: Add predictable violet/cyan gradients, over-rounded surfaces, bento cards, badges, luminous blobs, glassy panels and giant hero elements. Keep a clear hierarchy.
-5. **Slop the copy**: Replace bland *marketing* copy with exuberant, generic, AI-ish language. Keep all operational labels, warnings, legal text, numerical claims and localization variables precise. Never fabricate AI capabilities, users, testimonials or statistics.
-6. **Slop the motion**: Add gently floating background elements, hover lifts and a strategic shine/reveal. No fake loading, blocking overlays or animation without a reduced-motion fallback.
+3. **Plan**: Read the shared contract and the selected archetype, intensity and rule entries in the catalog. Resolve scope and overrides once, then select applicable rules by module and page type. Read `references/acceptance.md`; `assets/enslop.config.example.json` is an optional agent-readable example, not a required runtime configuration.
+4. **Slop the visuals**, if `ui` is active: implement selected UI rules in the existing stack, guided by their acceptance criteria. Preserve hierarchy and apply the archetype's direction rather than adding every visual trope.
+5. **Slop the copy**, if `copy` is active: implement selected copy rules within the shared buzzword limit. Keep operational labels, warnings, legal text, numerical claims and localization variables precise. Never fabricate capabilities or claims.
+6. **Slop the motion**, if `motion` is active: implement selected motion rules on safe targets within the shared loop/lift limits. No fake loading, blocking overlays or animation without a reduced-motion fallback. Add new decorative UI only when `ui` is also active.
 7. **Verify**: Read the changed files/diff, check form labels, navigation, typography, mobile overflow, contrast, keyboard use, reduced motion and build/test output. Don't claim unexecuted checks passed. Preserve rollback-friendly diffs.
 8. **After-score**: Optionally rerun the same installed slop meter with the same target path. A higher score is comedic evidence of more tropes, not evidence of quality.
-9. **Report**: State chosen intensity/preset, altered files, 3–8 biggest visible changes, build/test result, limitations and score change (if measured).
+9. **Report**: Follow the shared report contract: specification version, archetype, intensity, scope/overrides, applied/skipped rule IDs with files/regions, actual checks and justified target shortfalls. Include the optional score change separately; it is not rule compliance.
 
 ## Standalone support
 
-Do not require the other Enslop skills to be installed. When available, coordinate their workflows conceptually:
+Do not require the other Enslop skills to be installed. The bundled contract and catalog define every module's behavior and acceptance criteria. When other skills are available, pass the same resolved selection and let each act only within its own module:
 
 - `enslop-ui`: recognizable overproduced SaaS surface treatment.
 - `enslop-copy`: inflated but truthful startup language.
 - `enslop-motion`: decorative motion with reduced-motion fallback.
 
-## Intensity targets
-
-| Level | Visual | Copy | Motion |
-| --- | --- | --- | --- |
-| 1 | 2–3 tropes/screen | 1 buzzword/section | hover or entrance |
-| 2 | 4–6 tropes/screen | hero buzzwords + badges | hover + ambient + entrance |
-| 3 | 7+ coherent tropes/screen | maximal but factual verbiage | multiple decorative flourishes, capped loops |
+Use this initiating skill's specification version for the workstream; follow the shared contract's version-mismatch handling if an installed sibling differs. There is no required cross-skill import or external specification download.
 
 ## Important constraints
 

@@ -2,6 +2,8 @@
 
 Use the project's existing styling conventions. Snippets are opt-in patterns, not global styles to drop in unchanged.
 
+Match recipes 1–4 to `hover-lift`, `ambient-float`, `decorative-shimmer` and `entrance-reveal` in [slop-catalog.json](slop-catalog.json). Follow [slop-specification.md](slop-specification.md) for applicability and intensity: adjust the example lift distance, cap the total simultaneously visible loops, and skip effects without suitable existing targets. An orb recipe does not authorize adding decorative UI in a motion-only run.
+
 ## 1. Hover lift + glow
 
 ```css

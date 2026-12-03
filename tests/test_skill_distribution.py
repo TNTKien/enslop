@@ -3,6 +3,7 @@
 import importlib.util
 import json
 import sys
+import subprocess
 from pathlib import Path
 import tempfile
 import unittest
@@ -39,6 +40,23 @@ class SkillDistributionTests(unittest.TestCase):
                     self.assertEqual({m.split("/")[0] for m in members}, {expected_root})
                     self.assertFalse(any(".." in Path(m).parts for m in members))
                     self.assertTrue(any(m.endswith("/agents/openai.yaml") for m in members))
+                    self.assertIsNone(archive.testzip())
+                    with tempfile.TemporaryDirectory() as isolated:
+                        archive.extractall(isolated)
+                        skill = Path(isolated) / expected_root
+                        self.assertEqual(validator.check_references(skill), [])
+                        for name in ("slop-specification.md", "slop-catalog.json"):
+                            self.assertEqual((skill / "references" / name).read_text(encoding="utf-8"),
+                                             (ROOT / "spec" / name).read_text(encoding="utf-8"))
+                        self.assertEqual({p.name for p in Path(isolated).iterdir()}, {expected_root})
+                        if expected_root == "enslop-max":
+                            app = Path(isolated) / "app"
+                            app.mkdir()
+                            (app / "index.html").write_text("<h1>A seamless experience</h1>", encoding="utf-8")
+                            output = subprocess.check_output(
+                                [sys.executable, str(skill / "scripts/slop_meter.py"), str(app), "--json"],
+                                cwd=isolated, text=True, encoding="utf-8")
+                            self.assertEqual(json.loads(output)["scanned_files"], 1)
 
     def test_claude_plugin_reuses_canonical_skills(self):
         plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
