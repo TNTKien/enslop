@@ -15,7 +15,7 @@ npm run dev
 ## Build the standalone, static deployment
 
 ```bash
-npm install --prefix website
+cd website && npm install && cd ..
 python scripts/build_showcase.py
 python -m http.server 8000 --bind 127.0.0.1 --directory dist/site
 ```
@@ -41,8 +41,7 @@ The 45 v1.0 source examples under `examples/before-after/` still have their repr
 ## Checks
 
 ```bash
-npm install --prefix website
-npm run build --prefix website
+cd website && npm install && npm run build && cd ..
 node --test tests/test_website.mjs
 cd website && npx playwright install chromium && npm run test:e2e
 ```

@@ -23,13 +23,15 @@ jobs:
       - name: Validate Slop Specification, standalone skills and marketplace metadata
         run: python scripts/validate_skills.py
       - name: Install React/Vite showcase dependencies
-        run: npm install --prefix website --no-audit --no-fund
+        working-directory: website
+        run: npm install --no-audit --no-fund
       - name: Run all tests
         run: python -m unittest discover -s tests -v
       - name: Check website source contracts
         run: node --test tests/test_website.mjs
       - name: Build React/Vite showcase
-        run: npm run build --prefix website
+        working-directory: website
+        run: npm run build
       - name: Build installable per-skill archives
         run: python scripts/package_skills.py
       - name: Install CLI build tools

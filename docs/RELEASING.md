@@ -36,6 +36,6 @@ Before publishing 1.0, review the complete diff and changelog, inspect the demo 
 
 ## Showcase 1.1 release notes
 
-The website is now a Vite/React static bundle. Install Node dependencies with `npm install --prefix website` before running `python scripts/build_showcase.py` or `python scripts/package_release.py`. The release packager calls the Python showcase builder, which invokes Vite and bundles both the interactive application and the historical source-evidence archive. The website's frontend version is 1.1.0, while the Python CLI/skill contracts retain 1.0.0 and earlier compatibility versions. Do not promote archived HTML/CSS scores to measurements of the new React previews.
+The website is now a Vite/React static bundle. Install Node dependencies with `cd website && npm install && cd ..` before running `python scripts/build_showcase.py` or `python scripts/package_release.py`. The release packager calls the Python showcase builder, which invokes Vite and bundles both the interactive application and the historical source-evidence archive. The website's frontend version is 1.1.0, while the Python CLI/skill contracts retain 1.0.0 and earlier compatibility versions. Do not promote archived HTML/CSS scores to measurements of the new React previews.
 
 Browser-level Playwright checks run only in the Ubuntu/Python 3.11 CI job to avoid repeating Chromium installation across the full matrix. A public demo still requires deployment; the repository does not claim a hosted URL.

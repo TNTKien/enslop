@@ -177,7 +177,7 @@ python scripts/validate_skills.py
 # Run regression tests
 python -m unittest discover -s tests -v
 node --test tests/test_website.mjs
-npm run build --prefix website
+cd website && npm run build && cd ..
 
 # Build four independent ZIP files, each containing one complete skill
 python scripts/package_skills.py
@@ -187,7 +187,7 @@ python -m pip install "setuptools>=68" wheel
 python scripts/check_cli_distribution.py
 
  # Build the React demo, legacy source archive and local release bundle
-# First run: npm install --prefix website
+# First run: cd website && npm install && cd ..
 python scripts/build_showcase.py
 python scripts/package_release.py
 ```
