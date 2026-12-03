@@ -22,12 +22,16 @@ jobs:
           node-version: '22.20.0'
       - name: Validate Slop Specification, standalone skills and marketplace metadata
         run: python scripts/validate_skills.py
+      - name: Install React/Vite showcase dependencies
+        working-directory: website
+        run: npm install --no-audit --no-fund
       - name: Run all tests
         run: python -m unittest discover -s tests -v
-      - name: Check website selection and demo behavior
+      - name: Check website source contracts
         run: node --test tests/test_website.mjs
-      - name: Check website script syntax
-        run: node --check website/app.mjs
+      - name: Build React/Vite showcase
+        working-directory: website
+        run: npm run build
       - name: Build installable per-skill archives
         run: python scripts/package_skills.py
       - name: Install CLI build tools
@@ -42,9 +46,21 @@ jobs:
           for name in enslop-ui enslop-copy enslop-motion enslop-max; do
             grep -F "$name" /tmp/enslop-skills-list.txt
           done
+      - name: Run Chromium browser and visual differentiation tests
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.11'
+        run: |
+          cd website
+          npx playwright install --with-deps chromium
+          npm run test:e2e
       - name: Build local release artifacts
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.11'
         run: python scripts/package_release.py
+      - uses: actions/upload-artifact@v4
+        if: failure() && matrix.os == 'ubuntu-latest' && matrix.python == '3.11'
+        with:
+          name: playwright-results
+          path: website/test-results/
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.11'
         with:

@@ -4,3 +4,10 @@ dist/
 build/
 *.egg-info/
 .DS_Store
+
+# Vite / React laboratory
+node_modules/
+website/.vite/
+playwright-report/
+test-results/
+*.tsbuildinfo

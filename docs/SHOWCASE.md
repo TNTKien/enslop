@@ -1,40 +1,51 @@
-# The Certified Slop laboratory
+# The Slop Laboratory (interactive showcase 1.1)
 
-The website is buildless HTML/CSS/JavaScript under `website/`. A standard-library Python builder assembles it with prepared examples and measured reports; no provider SDK, account, tracking or user-code upload is involved.
+The live showcase is now a React + TypeScript application built with Vite. It uses Tailwind CSS v4 for lightweight layout utilities, five deliberately separate CSS Modules for archetype identity, and Motion for optional entrance effects. All frontend controls and specimens run locally in the browser; no account, AI vendor, API key, remote processing or code upload is required.
+
+## Develop
+
+Requirements: Node.js compatible with Vite 7 (Node 22.20+ recommended) and npm.
 
 ```bash
+cd website
+npm install
+npm run dev
+```
+
+## Build the standalone, static deployment
+
+```bash
+cd website && npm install && cd ..
 python scripts/build_showcase.py
 python -m http.server 8000 --bind 127.0.0.1 --directory dist/site
 ```
 
-Open `http://localhost:8000`. Serve the built folder over HTTP, because the selector loads `gallery.json`; opening the source HTML directly is not supported. The static output can be hosted at a domain root or a subpath. All gallery assets use relative URLs. Building does not deploy it or change hosting settings.
+Open http://localhost:8000. The Python build script invokes the Vite build and packages the legacy source-archive alongside it. To deploy only the interactive React frontend, run `npm run build --prefix website` and publish `website/dist`; Vite uses relative asset URLs so it can be hosted at a domain root or a subpath. For GitHub Pages, Vercel and Netlify, publish the generated static directory and configure static fallback only if adding path-based routing (the current application only uses query parameters).
 
-## What the gallery shows
+## Why the new archetypes are deliberately different
 
-Three specimens are checked in under `examples/before-after/`:
+| Archetype | Dedicated composition | Intensity 1 → 3 |
+| --- | --- | --- |
+| Purple SaaS Syndrome | Centered marketing hero, pill CTA, bento content | One work card → supporting card → additional ridiculous feature strip |
+| Glassmorphism Overdose | Dark translucent window stack | A single pane → left glass rail → extra translucent insight pane |
+| Everything Is an Insight | Dashboard console with sidebar, KPIs and chart | Compact overview → metric tiles and ring → extra KPIs and faux insight decorations |
+| The Future Has a Gradient | Orbital/space stage with asymmetrical hero | Plain cosmic hero → decorative orbit → more satellites and ambient motion |
+| Enterprise-Grade Sameness | White corporate console, structured admin chrome | Main workspace → sidebar and summaries → information-dense ribbon and uniform widgets |
 
-- **Landing / Margin:** a local notebook with the same save behavior before and after.
-- **Dashboard / Queue:** three illustrative tasks, with counts derived from actual checkbox state.
-- **Copy-only / Margin:** just the heading and introductory sentence change; styles and functional markup remain identical.
+All specimens share a single state model across before/after previews: notes can be added, tasks checked and copy disclosures opened. No invented AI capability, fake engagement metric or synthetic testimonials are added. Decorative displays are labeled as such; task counts reflect real interaction state. Reduced-motion preferences turn off optional animation.
 
-The builder prepares each specimen for all five built-in archetypes at three intensity levels. Selections swap to those existing files; there is no live AI transformation. Styling treatments are selected from each engine plan, so page applicability, module scope and intensity budgets still constrain the examples. Some planned motion treatments are skipped; outcomes state that explicitly. Small examples may fall short of full-screen intensity targets.
+## Source-scoring integrity
 
-Each variant includes before/after source, configuration, plan, reviewer-result record, JSON/Markdown report and SVG badge. Scores and hashes are computed from the exact published source. The builder verifies unchanged executable scripts, identical functional markup except the two presentation strings, and unchanged styles for copy-only. Node tests exercise note storage/fallback/text rendering and dashboard count logic with small DOM doubles.
+The 45 v1.0 source examples under `examples/before-after/` still have their reproducible static-source reports and SVG badges. They remain packaged under `dist/site/gallery/` for backward compatibility with the Python reporting tests. **These are legacy HTML/CSS specimens and are not the same source as the new React components.** The React laboratory deliberately does not attach the legacy scores to its new previews. Future visual/source scoring of React variants must use deterministic variant-specific snapshots (e.g. serialized DOM and corresponding styles) and distinguish DOM-derived scores from real source-code scans.
 
-These are source checks, not rendered browser tests. The reports retain `not-run` for journeys, responsive layout and accessibility, and quality status `incomplete`. No screenshot, independent certification, or cross-browser pass is fabricated. Iframes are sandboxed with scripts allowed but an opaque origin, so notebook storage can fall back to memory; opening a demo separately permits normal origin storage when available.
-
-## Reproduce an example
-
-See [the example instructions](../examples/before-after/README.md). Published plans replace a machine-specific target with `$EXAMPLE_APP` and recompute their digest. They are inspectable archives, not plans you should feed to `apply` on another path. Generate a new plan in your own workspace.
-
-After editing prepared source or the builder:
+## Checks
 
 ```bash
-python scripts/build_showcase.py --sync-examples
-python scripts/build_showcase.py --check
-python -m unittest discover -s tests -p test_showcase.py -v
+cd website && npm install && npm run build && cd ..
 node --test tests/test_website.mjs
-python scripts/build_showcase.py
+cd website && npx playwright install chromium && npm run test:e2e
 ```
 
-Before publicly releasing a visually reviewed gallery, exercise the built website on desktop/mobile, use selectors and links with the keyboard, test the notebook/checklist, inspect narrow widths and enlarged text, and check reduced motion. Record only what was actually reviewed; updating reviewer claims requires new results tied to the corresponding snapshots.
+Playwright runs real Chromium interaction, narrow-viewport, keyboard, reduced-motion and screenshot-differentiation tests. Screenshot-differentiation checks that archetypes and levels produce visibly different pixels; it is **not** a golden-baseline visual regression suite until stable screenshot baselines are reviewed and checked in. Keep this distinction explicit.
+
+CI tests the React build and archived evidence alongside the unchanged Python CLI and skill distribution. See `docs/RELEASING.md` for release packaging.

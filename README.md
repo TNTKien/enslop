@@ -2,7 +2,7 @@
 
 **Making artificial intelligence look artificial again.**
 
-Enslop is an agent-assisted parody framework with four portable **Agent Skills** and an optional CLI. It deliberately gives existing apps the unmistakable look of a one-prompt AI-generated SaaS: violet gradients, glass cards, bento grids, excessive pills, inflated startup copy, and overly enthusiastic motion.
+Enslop is an agent-assisted parody framework with four portable **Agent Skills**, an optional CLI, and a React-powered experimental Slop Laboratory. It deliberately gives existing apps the unmistakable look of a one-prompt AI-generated SaaS: violet gradients, glass cards, bento grids, excessive pills, inflated startup copy, and overly enthusiastic motion.
 
 > **Make it look AI-generated. Keep it actually usable.** The joke targets visual clichés, not users, security, functionality, or accessibility.
 
@@ -12,7 +12,7 @@ Enslop is an agent-assisted parody framework with four portable **Agent Skills**
 
 Reusable archetypes, deliberate aesthetic excess, and honest evidence:
 
-- A [demo website and before/after gallery](docs/SHOWCASE.md): three working examples, five archetypes and three intensity levels, with 45 prepared variants. Every score comes from its displayed source.
+- A [React/Vite Slop Laboratory](docs/SHOWCASE.md): three shared-state interactive specimens, five independently composed archetypes, three intensity levels and responsive preview controls. The legacy 45 source-measured v1.0 archives remain available separately; their scores are not presented as measurements of the new React designs.
 - Shareable Markdown/JSON reports and **SVG README badges**, with static analysis kept separate from reviewer-reported quality checks. [Certification contract](spec/certification.md).
 - Data-only **community presets**, an example to adapt and a validator. Each of the four skills can use a supplied preset independently. [Contribution guide](CONTRIBUTING.md).
 - Regression checks for configuration, plan freshness, review results, isolated skill/CLI installation, gallery/source consistency and demo behavior. CI covers Windows/Linux and Python 3.11/3.13; rendered browser checks remain a separate release check.
@@ -147,16 +147,23 @@ Link the badge to its report: `[![Certified AI Slop, static source score](badge.
 
 Attach a reviewer result with `report --plan plan.json --result result.json`; unchecked work remains `not-reviewed` or `incomplete`. See the [certification contract](spec/certification.md).
 
-## Demo & before/after gallery
+## React Slop Laboratory & source archives
 
-Explore three working examples across five archetypes and three intensity levels. Each prepared variant includes its source, configuration, plan, measured report and badge.
+The interactive v1.1 demo uses **React, TypeScript, Vite, Tailwind v4, Motion and archetype-specific CSS Modules**. Styles have distinct component hierarchies (marketing canvas, glass workspace, analytics console, orbital stage and enterprise suite), not just different palettes. Level 1/2/3 progressively changes layout density, content and decorative motion, while the same notebook, checklist and copy behaviors remain functional.
 
 ```bash
+# Developer preview (Python/CLI is not required)
+cd website
+npm install
+npm run dev
+
+# Full static distribution: React site + legacy source-evidence archive
+cd ..
 python scripts/build_showcase.py
 python -m http.server 8000 --bind 127.0.0.1 --directory dist/site
 ```
 
-Open [localhost:8000](http://localhost:8000). The gallery runs without an AI provider, API key, frontend build dependency or code upload. See the [showcase guide](docs/SHOWCASE.md) for reproduction and verification details.
+The old v1.0 prepared source snapshots, reports and badges remain available as historical reference, **not** as measurement of the React composition. A React variant must have its own reproducible rendered/source snapshot before it can claim a Slop Meter score. Run the browser tests with `cd website && npx playwright install chromium && npm run test:e2e`. See [showcase notes](docs/SHOWCASE.md).
 
 ## Distribute / contribute
 
@@ -170,6 +177,7 @@ python scripts/validate_skills.py
 # Run regression tests
 python -m unittest discover -s tests -v
 node --test tests/test_website.mjs
+cd website && npm run build && cd ..
 
 # Build four independent ZIP files, each containing one complete skill
 python scripts/package_skills.py
@@ -178,7 +186,8 @@ python scripts/package_skills.py
 python -m pip install "setuptools>=68" wheel
 python scripts/check_cli_distribution.py
 
-# Build the static demo/gallery and local release bundle
+ # Build the React demo, legacy source archive and local release bundle
+# First run: cd website && npm install && cd ..
 python scripts/build_showcase.py
 python scripts/package_release.py
 ```
