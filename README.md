@@ -1,12 +1,36 @@
 # Enslop ✨
 
-**Because your app doesn't look AI-generated enough.**
+**Making artificial intelligence look artificial again.**
 
 Enslop is an agent-assisted parody framework with four portable **Agent Skills** and an optional CLI. It deliberately gives existing apps the unmistakable look of a one-prompt AI-generated SaaS: violet gradients, glass cards, bento grids, excessive pills, inflated startup copy, and overly enthusiastic motion.
 
 > **Make it look AI-generated. Keep it actually usable.** The joke targets visual clichés, not users, security, functionality, or accessibility.
 
 [Installation guide & compatibility](docs/INSTALL.md) · [Agent Skills open specification](https://agentskills.io/specification)
+
+## v1.0 — Certified Slop
+
+Welcome to **Slop-Driven Development**: reusable archetypes, deliberate aesthetic excess, and honest evidence. Enslop 1.0 adds:
+
+- A [demo website and before/after gallery](docs/SHOWCASE.md): three working examples, five archetypes and three intensity levels, with 45 prepared variants. Every score comes from its displayed source.
+- Shareable Markdown/JSON reports and **SVG README badges**, with static analysis kept separate from reviewer-reported quality checks. [Certification contract](spec/certification.md).
+- Data-only **community presets**, an example to adapt and a validator. Each of the four skills can use a supplied preset independently. [Contribution guide](CONTRIBUTING.md).
+- Regression checks for configuration, plan freshness, review results, isolated skill/CLI installation, gallery/source consistency and demo behavior. CI covers Windows/Linux and Python 3.11/3.13; rendered browser checks remain a separate release check.
+
+```bash
+# Optional CLI installed from this checkout
+python -m pip install .
+enslop validate-preset presets/paperclip-productivity.json
+enslop plan /path/to/app --preset-file presets/paperclip-productivity.json --output plan.json
+enslop apply /path/to/app --preset-file presets/paperclip-productivity.json --plan plan.json
+# After your agent edits the app and runs the relevant checks:
+enslop report /path/to/app --preset-file presets/paperclip-productivity.json --plan plan.json --format markdown --output report.md
+enslop report /path/to/app --preset-file presets/paperclip-productivity.json --plan plan.json --format svg --output badge.svg
+```
+
+Link a badge to its report: `[![Certified AI Slop, static source score](badge.svg)](report.md)`. The label is a parody designation, not independent quality assurance. Attach a reviewer result with `report --plan plan.json --result result.json`; unchecked work remains `not-reviewed` or `incomplete`. See [upgrading and release artifacts](docs/RELEASING.md).
+
+Build the website locally with `python scripts/build_showcase.py`, then serve it with `python -m http.server 8000 --bind 127.0.0.1 --directory dist/site`. The gallery runs without an AI provider, API key, frontend build dependency or code upload.
 
 ## v0.4 — The Transformation Engine
 
@@ -115,7 +139,7 @@ python skills/enslop-max/scripts/slop_meter.py /path/to/your/web-app --archetype
 
 These paths apply **when running from this repository**. After installing a skill elsewhere, resolve the `scripts/` directory relative to the installed skill's `SKILL.md`, not relative to the app. The `0–100` score is a humorous count of recurring tropes, **not** a design-quality or AI-authorship detector.
 
-`--output` creates a new report and refuses to overwrite existing files. Baselines must come from the v0.3 meter with the same target and selection; scores from earlier meters use a different algorithm. The original `slop_meter.py` does not load project configuration; use `enslop audit` for that. Recommendations require manual review before changes. Enslop 0.4 retains specification version 0.2 and meter report/scoring version 0.3.
+`--output` creates a new report and refuses to overwrite existing files. Baselines must come from the v0.3 meter with the same target and selection; scores from earlier meters use a different algorithm. The original `slop_meter.py` does not load project configuration; use `enslop audit` for that. Recommendations require manual review before changes. Enslop 1.0 retains specification version 0.2 and meter report/scoring version 0.3.
 
 ## Distribute / contribute
 
@@ -128,6 +152,7 @@ python scripts/validate_skills.py
 
 # Run regression tests
 python -m unittest discover -s tests -v
+node --test tests/test_website.mjs
 
 # Build four independent ZIP files, each containing one complete skill
 python scripts/package_skills.py
@@ -135,6 +160,10 @@ python scripts/package_skills.py
 # Build a wheel, install it into an isolated environment and exercise the CLI
 python -m pip install "setuptools>=68" wheel
 python scripts/check_cli_distribution.py
+
+# Build the static demo/gallery and local release bundle
+python scripts/build_showcase.py
+python scripts/package_release.py
 ```
 
 Outputs: `dist/enslop-ui/skill.zip`, `dist/enslop-copy/skill.zip`, etc. ZIPs can be uploaded *individually* to compatible ZIP-based skill importers (for example, supported ChatGPT and Claude interfaces). Do not upload a multi-skill source archive as a single skill.

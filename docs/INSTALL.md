@@ -2,7 +2,7 @@
 
 Enslop follows the [Agent Skills open specification](https://agentskills.io/specification): **each skill is one folder containing `SKILL.md`**, plus optional `references/`, `scripts/`, `assets/`, and `agents/` metadata. There is one canonical copy of each skill in [`../skills`](../skills/).
 
-Every skill includes `references/slop-specification.md` and `references/slop-catalog.json`. These checked-in copies share the same archetypes, rules and intensity contract. A specialist can be installed alone, and Max contains enough guidance for all three modules without the specialists. Copy the entire skill folder; there is no dependency on the repository's `spec/` directory or on symlinks to another installation. Enslop 0.4 uses specification version 0.2; Max's optional meter and report format remain version 0.3.
+Every skill includes the shared specification, catalog, community-preset and certification guidance. These checked-in copies share the same archetypes, rules and intensity contract. A specialist can be installed alone, and Max contains enough guidance for all three modules without the specialists. Copy the entire skill folder; there is no dependency on the repository's `spec/` directory or on symlinks to another installation. Enslop 1.0 uses specification version 0.2; Max's optional meter and report format remain version 0.3.
 
 Existing preset names continue to work as archetype IDs. Configuration is optional and agent-readable; it does not require a CLI. Skills with different bundled specification versions use the initiating skill's contract for a workstream and report the mismatch; update complete skill folders together when convenient.
 
@@ -91,6 +91,8 @@ enslop report /path/to/app --plan plan.json --format markdown --output after.md
 
 For a standalone Max installation, replace `enslop` with `python <installed-skill-root>/scripts/enslop.py`; no package install is necessary. `apply` validates the plan and emits instructions for the agent; it does not edit application source. Configuration, exclusions, precedence and plan freshness are documented in the bundled [engine guide](../skills/enslop-max/references/transformation-engine.md).
 
+For v1.0 community presets and badges, see the bundled [preset contract](../skills/enslop-max/references/community-presets.md) and [certification contract](../skills/enslop-max/references/certification.md). Use `--preset-file path.json` or config `presetFile`; use `report --format svg --output badge.svg` for a static-score badge. [Migration and release details](RELEASING.md) cover retained v0.4 plans and versioned contracts. The [showcase](SHOWCASE.md) is a separate static website, not a required skill dependency.
+
 ## Troubleshooting
 
 - No skill appears: check the install target, trust settings, version, and skill directory. Test discovery with `npx skills add TNTKien/enslop --list`.
@@ -110,9 +112,11 @@ python scripts/sync_spec.py
 
 python scripts/validate_skills.py
 python -m unittest discover -s tests -v
+node --test tests/test_website.mjs
 python scripts/package_skills.py
 python -m pip install "setuptools>=68" wheel
 python scripts/check_cli_distribution.py
+python scripts/build_showcase.py
 ```
 
 Shared definitions are maintained in `spec/`; the sync script copies them into each skill's `references/` directory. Commit those copies with the source change so direct Git installation needs no build. `python scripts/sync_spec.py --check` detects missing or stale bundles without modifying them, and both validation and packaging enforce this check.
