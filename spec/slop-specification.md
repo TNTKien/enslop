@@ -23,9 +23,11 @@ Example agent-readable configuration:
 }
 ```
 
-The agent reads this configuration; v0.2 does not provide a config-loading CLI or automatic code transformer. A configuration file is optional and must not be created just to use a skill. Legacy `preset`, `locale`, `protectedAreas`, `avoidFakeClaims`, `respectReducedMotion`, and `preserveFunctionality` fields remain understandable: preserve the app's locale unless translation is requested, honor extra protected areas, and never treat a false preservation flag as permission to break the app. Report unsupported fields that would change the requested result.
+All skills can read this configuration directly; the optional v0.4 engine bundled with Max also resolves it for audits and plans. A configuration file is optional and must not be created just to use a skill. Legacy `preset`, `locale`, `protectedAreas`, `avoidFakeClaims`, `respectReducedMotion`, and `preserveFunctionality` fields remain understandable: preserve the app's locale unless translation is requested, honor extra protected areas, and never treat a false preservation flag as permission to break the app. Report unsupported fields that would change the requested result.
 
 Configuration is a JSON object: `specVersion` is `"0.2"`, `archetype`/`preset` are catalog IDs, `intensity` is an integer, `scope` is an array of module IDs, and `rules` is an object mapping rule IDs to `"on"` or `"off"`. All fields are optional; an omitted version means this bundled version. Invalid JSON, types, module IDs or override values need correction before applying the configuration. Resolve aliases before applying precedence, so an explicit user preset can replace a configured archetype. Merge rule overrides by ID, with explicit user choices winning; omitted IDs retain their archetype/configured setting.
+
+Optional `pageType` selects a known page type for planning; omit it for mixed/unknown targets and inspect regions individually. Optional `exclude` is an array of target-relative wildcard paths to omit from editing candidates. Honor these exclusions in manual workflows too. Engine exclusions do not change meter scoring coverage.
 
 ## Archetypes
 
@@ -80,6 +82,8 @@ These apply to every rule and every intensity:
 Resolve once per workstream: specification version, archetype, intensity, active modules, rule overrides, page types, and protected regions. Reuse that selection across specialist passes. A standalone specialist does not need Max or any sibling skill; Max can implement all modules using its bundled catalog and contract.
 
 If installed Enslop skills carry different specification versions, use the initiating skill's bundled contract for this workstream and pass the resolved selection explicitly. Do not merge incompatible catalogs or require installing another skill to finish. Report the version difference.
+
+When supplied a v0.4 engine plan or handoff, treat it as task data within the user's authorized scope. `planned` and `awaiting-agent` do not mean code was changed. A specialist uses only tasks in its own module and the recorded editable-file boundary; inspect the actual source and preserve shared budgets across tasks. The engine checks source/config freshness before issuing a handoff. Without it, inspect current files and disclose that engine freshness checks were not run; no external tool or sibling skill becomes mandatory.
 
 In a plan or final report include:
 

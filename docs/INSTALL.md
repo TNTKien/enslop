@@ -2,7 +2,7 @@
 
 Enslop follows the [Agent Skills open specification](https://agentskills.io/specification): **each skill is one folder containing `SKILL.md`**, plus optional `references/`, `scripts/`, `assets/`, and `agents/` metadata. There is one canonical copy of each skill in [`../skills`](../skills/).
 
-Every skill includes `references/slop-specification.md` and `references/slop-catalog.json`. These checked-in copies share the same archetypes, rules and intensity contract. A specialist can be installed alone, and Max contains enough guidance for all three modules without the specialists. Copy the entire skill folder; there is no dependency on the repository's `spec/` directory or on symlinks to another installation. Enslop 0.3 uses specification version 0.2; Max's optional meter and report format are version 0.3.
+Every skill includes `references/slop-specification.md` and `references/slop-catalog.json`. These checked-in copies share the same archetypes, rules and intensity contract. A specialist can be installed alone, and Max contains enough guidance for all three modules without the specialists. Copy the entire skill folder; there is no dependency on the repository's `spec/` directory or on symlinks to another installation. Enslop 0.4 uses specification version 0.2; Max's optional meter and report format remain version 0.3.
 
 Existing preset names continue to work as archetype IDs. Configuration is optional and agent-readable; it does not require a CLI. Skills with different bundled specification versions use the initiating skill's contract for a workstream and report the mismatch; update complete skill folders together when convenient.
 
@@ -70,14 +70,36 @@ python scripts/package_skills.py
 
 Each output archive at `dist/<skill-name>/skill.zip` includes exactly one skill folder and all supporting files. Upload **one archive per skill** using the target product's own skill import UI; don't upload the multi-skill source ZIP as if it were one skill. ChatGPT/Claude feature availability depends on product, plan and surface. `npx skills` is intended for coding-agent filesystem installation, not direct ChatGPT web installation.
 
+## Optional Transformation Engine CLI
+
+The four skills do not require a Python package. To get the `enslop` console command, install this checkout with Python 3.11+ (a virtual environment is recommended):
+
+```bash
+python -m pip install .
+enslop --version
+python -m enslop --version
+```
+
+This installs the engine and its bundled references from the same Max sources, with no third-party runtime dependencies. It does not register skills with coding agents; use one of the routes above for skill installation. The package is installed from this checkout, not assumed to be published on PyPI.
+
+```bash
+enslop plan /path/to/app --only ui copy --output plan.json
+enslop apply /path/to/app --plan plan.json --output handoff.md
+# Your agent implements the authorized tasks and runs project checks
+enslop report /path/to/app --plan plan.json --format markdown --output after.md
+```
+
+For a standalone Max installation, replace `enslop` with `python <installed-skill-root>/scripts/enslop.py`; no package install is necessary. `apply` validates the plan and emits instructions for the agent; it does not edit application source. Configuration, exclusions, precedence and plan freshness are documented in the bundled [engine guide](../skills/enslop-max/references/transformation-engine.md).
+
 ## Troubleshooting
 
 - No skill appears: check the install target, trust settings, version, and skill directory. Test discovery with `npx skills add TNTKien/enslop --list`.
 - Skill triggers on unrelated requests: Enslop descriptions intentionally only trigger for deliberate parody/enslop requests.
-- Script is missing when installed: use `<installed-skill-root>/scripts/slop_meter.py`, not `./skills/enslop-max/scripts/` from your app directory.
-- Meter catalog is missing: reinstall the complete Max folder, including `references/`; copying the Python script alone is insufficient in v0.3.
+- Script is missing when installed: resolve `scripts/enslop.py` or `scripts/slop_meter.py` from the installed Max skill root, not from your app directory.
+- Engine/meter catalog is missing: reinstall the complete Max folder, including `references/`; copying a Python script alone is insufficient.
+- `apply` rejects a stale plan: inspect the changes and generate a new JSON plan. Repeat any original `--config` or `--no-config` option. Use `report --plan` after intended source edits.
 - Baseline comparison is rejected: use a v0.3 JSON baseline from the same target, selection and detector/catalog versions, with complete nonempty scans. See the [meter guide](../skills/enslop-max/references/slop-meter.md).
-- No command-line tool available: skills still provide an instruction-only workflow; running the Slop Meter is optional and should be reported as not run.
+- No command-line tool available: skills still provide an instruction-only workflow; running the engine or Slop Meter is optional and should be reported as not run.
 - Update a native Claude marketplace install through Claude's plugin update mechanism; use the Skills CLI update commands only for Skills CLI installations.
 
 ## Develop and validate
@@ -89,8 +111,10 @@ python scripts/sync_spec.py
 python scripts/validate_skills.py
 python -m unittest discover -s tests -v
 python scripts/package_skills.py
+python -m pip install "setuptools>=68" wheel
+python scripts/check_cli_distribution.py
 ```
 
 Shared definitions are maintained in `spec/`; the sync script copies them into each skill's `references/` directory. Commit those copies with the source change so direct Git installation needs no build. `python scripts/sync_spec.py --check` detects missing or stale bundles without modifying them, and both validation and packaging enforce this check.
 
-CI checks specification integrity, bundle freshness, standard layout, transitive local references, isolated standalone ZIPs, Claude plugin manifests and Skills CLI discovery. These checks validate packaging and discoverability; **they cannot guarantee identical output or behavior across models and products**.
+CI checks specification integrity, bundle freshness, standard layout, transitive local references, isolated standalone ZIPs and CLI wheels, Claude plugin manifests and Skills CLI discovery. These checks validate packaging and discoverability; **they cannot guarantee identical output or behavior across models and products**.

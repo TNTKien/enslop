@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enslop"
+version = "0.4.0"
+description = "An agent-assisted parody framework for deliberately AI-looking apps"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+authors = [{name = "TNTKien"}]
+
+[project.urls]
+Repository = "https://github.com/TNTKien/enslop"
+
+[project.scripts]
+enslop = "enslop.scripts.enslop:main"
+
+[tool.setuptools]
+packages = ["enslop", "enslop.scripts"]
+package-dir = {enslop = "skills/enslop-max"}
+include-package-data = false
+
+[tool.setuptools.package-data]
+enslop = ["SKILL.md", "references/*.md", "references/*.json", "assets/*.json"]

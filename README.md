@@ -2,11 +2,30 @@
 
 **Because your app doesn't look AI-generated enough.**
 
-Enslop is a satirical collection of four portable **Agent Skills** that deliberately give existing apps the unmistakable look of a one-prompt AI-generated SaaS: violet gradients, glass cards, bento grids, excessive pills, inflated startup copy, and overly enthusiastic motion.
+Enslop is an agent-assisted parody framework with four portable **Agent Skills** and an optional CLI. It deliberately gives existing apps the unmistakable look of a one-prompt AI-generated SaaS: violet gradients, glass cards, bento grids, excessive pills, inflated startup copy, and overly enthusiastic motion.
 
 > **Make it look AI-generated. Keep it actually usable.** The joke targets visual clichés, not users, security, functionality, or accessibility.
 
 [Installation guide & compatibility](docs/INSTALL.md) · [Agent Skills open specification](https://agentskills.io/specification)
+
+## v0.4 — The Transformation Engine
+
+The engine connects configuration, the shared rule catalog and Slop Intelligence through **audit → plan → apply → report**. Plans contain real source candidates, byte hashes, archetype direction, rule acceptance criteria, shared intensity budgets and a before-score baseline. Configuration loads automatically from `enslop.config.json`; explicit CLI options take precedence.
+
+`apply` checks that a saved plan still matches the source, configuration and catalog, then prepares an agent handoff with `status: awaiting-agent` and `source_modified: false`. **The agent implements the changes** and runs the app's checks; the CLI does not rewrite source or launch an AI provider. All four skills still work independently without Python. See the [engine guide](skills/enslop-max/references/transformation-engine.md).
+
+```bash
+# From this checkout, install the optional CLI (Python 3.11+)
+python -m pip install .
+
+enslop audit /path/to/app
+enslop plan /path/to/app --archetype cosmic-ai --intensity 2 --output plan.json
+enslop apply /path/to/app --plan plan.json --output handoff.md
+# Let your coding agent implement the authorized tasks and run project checks
+enslop report /path/to/app --plan plan.json --format markdown --output after.md
+```
+
+Without installing a Python package, replace `enslop` with `python skills/enslop-max/scripts/enslop.py` from this checkout, or use the script inside an installed Max skill. The runtime uses only Python's standard library. Output files must be new; JSON plans can be reused, while Markdown/text plans are previews.
 
 ## v0.3 — Slop Intelligence
 
@@ -22,7 +41,7 @@ All four skills now use the same [Slop Specification](spec/slop-specification.md
 - **Rules** have stable IDs, a module (`ui`, `copy`, `motion`), applicable page types and an observable acceptance criterion. Override individual rules with `on` / `off`.
 - **Intensity** controls UI treatment density, copy buzzword limits, visible animation loops and hover displacement. It never expands the requested scope or relaxes preservation constraints.
 
-Try: `Use enslop-copy with archetype enterprise-template, intensity 1. Keep functional labels literal.` Or: `Enslop this dashboard with archetype violet-dashboard, intensity 2; turn prefer-glass-panels off.` An optional project `enslop.config.json` can hold these choices; see the [example](skills/enslop-max/assets/enslop.config.example.json). Agents read the config; no transformation CLI is required or implemented in v0.2.
+Try: `Use enslop-copy with archetype enterprise-template, intensity 1. Keep functional labels literal.` Or: `Enslop this dashboard with archetype violet-dashboard, intensity 2; turn prefer-glass-panels off.` An optional project `enslop.config.json` can hold these choices; see the [example](skills/enslop-max/assets/enslop.config.example.json). Agents can read the config directly; v0.4's optional engine also resolves it automatically.
 
 Each skill carries a complete local copy of the shared specification and catalog. Install just one skill and it still works without sibling skills, a repository checkout, a network fetch or Python. Max's Python Slop Meter remains optional and does not score specification compliance.
 
@@ -72,7 +91,7 @@ Run once per desired skill directory (`enslop-ui`, `enslop-copy`, `enslop-motion
 | [`enslop-ui`](skills/enslop-ui/SKILL.md) | AI-template visuals, glass cards, gradient hero, giant rounded corners | `Enslop this React UI, intensity 2.` |
 | [`enslop-copy`](skills/enslop-copy/SKILL.md) | Comically generic but factually correct startup copy | `Make these landing-page headlines sound AI-written.` |
 | [`enslop-motion`](skills/enslop-motion/SKILL.md) | Floating orbs, shimmer, hover lift, reduced-motion-safe entrances | `Make the animations painfully AI-generated.` |
-| [`enslop-max`](skills/enslop-max/SKILL.md) | Full makeover + optional read-only Slop Meter | `Enslop this app, level 3, preset cosmic-ai. Keep it working.` |
+| [`enslop-max`](skills/enslop-max/SKILL.md) | Full makeover + optional Transformation Engine and Slop Meter | `Enslop this app, level 3, preset cosmic-ai. Keep it working.` |
 
 **Intensity:** `1` suspiciously polished · `2` certified AI slop (default) · `3` nuclear slop, still usable.
 
@@ -96,7 +115,7 @@ python skills/enslop-max/scripts/slop_meter.py /path/to/your/web-app --archetype
 
 These paths apply **when running from this repository**. After installing a skill elsewhere, resolve the `scripts/` directory relative to the installed skill's `SKILL.md`, not relative to the app. The `0–100` score is a humorous count of recurring tropes, **not** a design-quality or AI-authorship detector.
 
-`--output` creates a new report and refuses to overwrite existing files. Baselines must come from the v0.3 meter with the same target and selection; scores from earlier meters use a different algorithm. Configuration is still agent-readable rather than automatically loaded by this script. Recommendations require manual review before changes.
+`--output` creates a new report and refuses to overwrite existing files. Baselines must come from the v0.3 meter with the same target and selection; scores from earlier meters use a different algorithm. The original `slop_meter.py` does not load project configuration; use `enslop audit` for that. Recommendations require manual review before changes. Enslop 0.4 retains specification version 0.2 and meter report/scoring version 0.3.
 
 ## Distribute / contribute
 
@@ -112,12 +131,16 @@ python -m unittest discover -s tests -v
 
 # Build four independent ZIP files, each containing one complete skill
 python scripts/package_skills.py
+
+# Build a wheel, install it into an isolated environment and exercise the CLI
+python -m pip install "setuptools>=68" wheel
+python scripts/check_cli_distribution.py
 ```
 
 Outputs: `dist/enslop-ui/skill.zip`, `dist/enslop-copy/skill.zip`, etc. ZIPs can be uploaded *individually* to compatible ZIP-based skill importers (for example, supported ChatGPT and Claude interfaces). Do not upload a multi-skill source archive as a single skill.
 
 Edit shared definitions only in `spec/`, then run the sync command and commit both the sources and generated `skills/*/references/slop-{specification.md,catalog.json}` files. They are regular files so Git-based installers and ZIP importers get the same self-contained skill. `python scripts/sync_spec.py --check` checks without writing; validation and packaging fail on missing or stale bundles. No build step is needed when installing from Git.
 
-GitHub Actions checks skill metadata, scripts, ZIP packages, and `npx skills` discovery on push / pull request. Enslop works without a required runtime dependency or mandatory AI vendor. Different agents may follow the same skill instructions differently.
+GitHub Actions checks skill metadata, scripts, isolated ZIP and wheel workflows, and `npx skills` discovery on push / pull request. Enslop works without a mandatory AI vendor. Different agents may follow the same skill instructions differently.
 
 This is a parody/design exercise. Never fabricate testimonials, performance claims, integrations, statistics, or real AI capabilities. Do not make the app technically broken on purpose.

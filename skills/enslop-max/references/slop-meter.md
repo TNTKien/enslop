@@ -2,6 +2,8 @@
 
 The optional `scripts/slop_meter.py` tool scans source without editing the app. It uses Python's standard library and this skill's local `slop-catalog.json`. Resolve the script from the installed skill root, not the current app directory. No sibling skill, repository checkout or network service is required.
 
+The v0.4 [Transformation Engine](transformation-engine.md) wraps this meter with automatic configuration, plans and agent handoffs. The direct meter interface below keeps its v0.3 behavior and scoring; new scan reports additionally carry per-file byte hashes for engine freshness checks.
+
 ## Run and export
 
 ```bash

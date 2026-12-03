@@ -6,6 +6,7 @@ import sys
 import subprocess
 from pathlib import Path
 import tempfile
+import tomllib
 import unittest
 import zipfile
 
@@ -68,12 +69,35 @@ class SkillDistributionTests(unittest.TestCase):
                                 cwd=isolated, text=True, encoding="utf-8")
                             self.assertIn("## Before / after", compared)
                             self.assertIn("prefer-oversized-headings", compared)
+                            engine = [sys.executable, str(skill / "scripts/enslop.py")]
+                            plan = Path(isolated) / "plan.json"
+                            subprocess.check_call([*engine, "plan", str(app), "--output", str(plan)], cwd=isolated)
+                            handoff = json.loads(subprocess.check_output(
+                                [*engine, "apply", str(app), "--plan", str(plan), "--json"],
+                                cwd=isolated, text=True, encoding="utf-8"))
+                            self.assertEqual(handoff["status"], "awaiting-agent")
+                            self.assertFalse(handoff["source_modified"])
+                            self.assertEqual((app / "index.html").read_text(encoding="utf-8"),
+                                             '<h1 class="text-6xl">Unlock your potential</h1>')
+                            (app / "index.html").write_text('<h1>Browse notes</h1>', encoding="utf-8")
+                            after = json.loads(subprocess.check_output(
+                                [*engine, "report", str(app), "--plan", str(plan), "--json"],
+                                cwd=isolated, text=True, encoding="utf-8"))
+                            self.assertLess(after["comparison"]["score_delta"], 0)
 
     def test_claude_plugin_reuses_canonical_skills(self):
         plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
         self.assertEqual(plugin["name"], "enslop")
         self.assertNotIn("skills", plugin)  # Claude discovers the canonical skills/ folder
         self.assertEqual({p.name for p in (ROOT / "skills").iterdir() if p.is_dir()}, validator.EXPECTED)
+
+    def test_release_versions_agree(self):
+        package = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))
+        plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        cli = subprocess.check_output([sys.executable, str(ROOT / "skills/enslop-max/scripts/enslop.py"), "--version"],
+                                      cwd=ROOT, text=True, encoding="utf-8").strip()
+        self.assertEqual(package["project"]["version"], plugin["version"])
+        self.assertEqual(cli, f"enslop {plugin['version']}")
 
 
 if __name__ == "__main__":

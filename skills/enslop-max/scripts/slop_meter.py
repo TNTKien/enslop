@@ -152,6 +152,7 @@ def scan_sources(path: Path, scan: dict):
             continue
         name = display(file)
         scan["files"].append(name)
+        scan.setdefault("hashes", {})[name] = hashlib.sha256(raw).hexdigest()
         yield name, source
 
 
@@ -208,7 +209,7 @@ def analyze(path: Path, *, archetype=None, intensity=None, scope=None, page_type
     chosen = selection(catalog, archetype, intensity, scope, page_type, overrides)
     rules = [{"id": r["id"], "module": r["module"], "matches": 0, "matched_files": 0, "evidence": []}
              for r in catalog["rules"]]
-    scan = {"complete": True, "truncated": False, "candidate_files": 0, "files": [], "skipped_files": [],
+    scan = {"complete": True, "truncated": False, "candidate_files": 0, "files": [], "hashes": {}, "skipped_files": [],
             "limits": {"max_files": MAX_FILES, "max_file_bytes": MAX_FILE_BYTES}}
     findings = []
     for file, source in scan_sources(path, scan):
