@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 — The Slop Laboratory (showcase)
+
+- Rebuild the interactive gallery with React, TypeScript, Vite, Tailwind CSS v4, Motion and separate CSS Modules per archetype.
+- Give five archetypes independent component compositions and levels 1–3 actual structural/density differences; share one set of working specimen state between before/after previews.
+- Add desktop/mobile previews, selectable specimens and deep-linkable controls, with reduced-motion support and Playwright coverage.
+- Preserve the 45 source-measured v1.0 examples in a separate legacy archive, clearly distinguish them from React previews and avoid misleading score attribution.
+- Keep CLI, Agent Skills, scoring and certification contracts at their established versions; the laboratory has its own 1.1.0 frontend version.
+
+
 ## 1.0.0 — Certified Slop
 
 - Add validated local community presets, a contribution example and shared standalone skill guidance.

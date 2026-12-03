@@ -5,8 +5,10 @@ import argparse
 from copy import deepcopy
 from html import escape
 import json
+import os
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 
@@ -177,7 +179,10 @@ def sync_examples(check=False):
 def build(output):
     sync_examples(check=True)
     output.mkdir(parents=True, exist_ok=True)
-    shutil.copytree(ROOT / "website", output, dirs_exist_ok=True)
+    # The interactive v1.1 laboratory is built by Vite; the archived v1.0 source
+    # experiments remain separate, labeled evidence for the original static reports.
+    npm = "npm.cmd" if os.name == "nt" else "npm"
+    subprocess.run([npm, "run", "build", "--", "--outDir", str(output)], cwd=ROOT / "website", check=True)
     catalog = engine.meter.load_catalog()
     metadata = {"version": "1.0.0", "archetypes": [{"id": a["id"], "name": a["name"]} for a in catalog["archetypes"]], "cases": []}
     for case in CASES:
