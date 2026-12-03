@@ -33,3 +33,5 @@ Evaluate only the active modules and relevant regions. Mark inapplicable items a
 Follow [slop-specification.md](slop-specification.md): specification version, archetype, intensity, active scope and rule overrides, applied/skipped rule IDs with files/regions, actual check results and justified intensity shortfalls. Use [slop-catalog.json](slop-catalog.json) for the selected rules' acceptance criteria and numeric limits. Report an optional Slop Meter before/after separately; it does not certify compliance.
 
 If no runnable code is available, mark checks "not run" rather than silently implying completion.
+
+For meter reports, follow [slop-meter.md](slop-meter.md): include scan coverage, distinguish static signals from visual checks, and use a compatible saved JSON baseline for comparisons. Review suggested rules against actual page scope and intensity before applying them.

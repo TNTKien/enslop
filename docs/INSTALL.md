@@ -2,7 +2,7 @@
 
 Enslop follows the [Agent Skills open specification](https://agentskills.io/specification): **each skill is one folder containing `SKILL.md`**, plus optional `references/`, `scripts/`, `assets/`, and `agents/` metadata. There is one canonical copy of each skill in [`../skills`](../skills/).
 
-Every v0.2 skill includes `references/slop-specification.md` and `references/slop-catalog.json`. These checked-in copies share the same archetypes, rules and intensity contract. A specialist can be installed alone, and Max contains enough guidance for all three modules without the specialists. Copy the entire skill folder; there is no dependency on the repository's `spec/` directory or on symlinks to another installation.
+Every skill includes `references/slop-specification.md` and `references/slop-catalog.json`. These checked-in copies share the same archetypes, rules and intensity contract. A specialist can be installed alone, and Max contains enough guidance for all three modules without the specialists. Copy the entire skill folder; there is no dependency on the repository's `spec/` directory or on symlinks to another installation. Enslop 0.3 uses specification version 0.2; Max's optional meter and report format are version 0.3.
 
 Existing preset names continue to work as archetype IDs. Configuration is optional and agent-readable; it does not require a CLI. Skills with different bundled specification versions use the initiating skill's contract for a workstream and report the mismatch; update complete skill folders together when convenient.
 
@@ -75,6 +75,8 @@ Each output archive at `dist/<skill-name>/skill.zip` includes exactly one skill 
 - No skill appears: check the install target, trust settings, version, and skill directory. Test discovery with `npx skills add TNTKien/enslop --list`.
 - Skill triggers on unrelated requests: Enslop descriptions intentionally only trigger for deliberate parody/enslop requests.
 - Script is missing when installed: use `<installed-skill-root>/scripts/slop_meter.py`, not `./skills/enslop-max/scripts/` from your app directory.
+- Meter catalog is missing: reinstall the complete Max folder, including `references/`; copying the Python script alone is insufficient in v0.3.
+- Baseline comparison is rejected: use a v0.3 JSON baseline from the same target, selection and detector/catalog versions, with complete nonempty scans. See the [meter guide](../skills/enslop-max/references/slop-meter.md).
 - No command-line tool available: skills still provide an instruction-only workflow; running the Slop Meter is optional and should be reported as not run.
 - Update a native Claude marketplace install through Claude's plugin update mechanism; use the Skills CLI update commands only for Skills CLI installations.
 

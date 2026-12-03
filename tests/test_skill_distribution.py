@@ -56,7 +56,18 @@ class SkillDistributionTests(unittest.TestCase):
                             output = subprocess.check_output(
                                 [sys.executable, str(skill / "scripts/slop_meter.py"), str(app), "--json"],
                                 cwd=isolated, text=True, encoding="utf-8")
-                            self.assertEqual(json.loads(output)["scanned_files"], 1)
+                            report = json.loads(output)
+                            self.assertEqual(report["scanned_files"], 1)
+                            self.assertEqual(report["report_version"], "0.3")
+                            baseline = Path(isolated) / "before.json"
+                            baseline.write_text(output, encoding="utf-8")
+                            (app / "index.html").write_text('<h1 class="text-6xl">Unlock your potential</h1>', encoding="utf-8")
+                            compared = subprocess.check_output(
+                                [sys.executable, str(skill / "scripts/slop_meter.py"), str(app),
+                                 "--baseline", str(baseline), "--format", "markdown"],
+                                cwd=isolated, text=True, encoding="utf-8")
+                            self.assertIn("## Before / after", compared)
+                            self.assertIn("prefer-oversized-headings", compared)
 
     def test_claude_plugin_reuses_canonical_skills(self):
         plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))

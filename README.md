@@ -8,6 +8,12 @@ Enslop is a satirical collection of four portable **Agent Skills** that delibera
 
 [Installation guide & compatibility](docs/INSTALL.md) · [Agent Skills open specification](https://agentskills.io/specification)
 
+## v0.3 — Slop Intelligence
+
+The optional Slop Meter now connects source hints to the shared rule catalog: detailed file/line evidence, normalized visual/copy/motion scores, JSON and Markdown reports, before/after comparisons, and archetype-aware suggestions. Rule points are capped across the whole scan so repeated files cannot inflate scores indefinitely.
+
+Every report distinguishes static source analysis from visual checks that have not run. Scan omissions are explicit, and incomplete scans cannot produce comparisons or recommendations. Enslop 0.3 continues to use Slop Specification 0.2 and all four skills remain independently installable. See the [meter guide](skills/enslop-max/references/slop-meter.md) for scoring, compatibility and limitations.
+
 ## v0.2 — Slop Specification
 
 All four skills now use the same [Slop Specification](spec/slop-specification.md) and [structured catalog](spec/slop-catalog.json): **five archetypes, fourteen rules, three intensity levels**.
@@ -79,9 +85,18 @@ Run once per desired skill directory (`enslop-ui`, `enslop-copy`, `enslop-motion
 ```bash
 python skills/enslop-max/scripts/slop_meter.py /path/to/your/web-app
 python skills/enslop-max/scripts/slop_meter.py /path/to/your/web-app --json
+
+# Save a baseline, make your app changes, then compare the same target
+python skills/enslop-max/scripts/slop_meter.py /path/to/your/web-app --json --output before.json
+python skills/enslop-max/scripts/slop_meter.py /path/to/your/web-app --baseline before.json --format markdown --output after.md
+
+# Scope the suggestions without changing how source is scored
+python skills/enslop-max/scripts/slop_meter.py /path/to/your/web-app --archetype violet-dashboard --page-type dashboard --scope ui copy --rule prefer-glass-panels=off
 ```
 
 These paths apply **when running from this repository**. After installing a skill elsewhere, resolve the `scripts/` directory relative to the installed skill's `SKILL.md`, not relative to the app. The `0–100` score is a humorous count of recurring tropes, **not** a design-quality or AI-authorship detector.
+
+`--output` creates a new report and refuses to overwrite existing files. Baselines must come from the v0.3 meter with the same target and selection; scores from earlier meters use a different algorithm. Configuration is still agent-readable rather than automatically loaded by this script. Recommendations require manual review before changes.
 
 ## Distribute / contribute
 

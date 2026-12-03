@@ -87,4 +87,4 @@ In a plan or final report include:
 - The selected rule IDs with applied/skipped outcomes and concrete files or regions; summarize out-of-scope modules.
 - Actual checks, checks not run, and justified departures from intensity targets.
 
-For text-only requests, before/after text is sufficient evidence. For plans without source, label outcomes as planned, not applied. The optional existing Slop Meter remains a comedic source heuristic; its score is not rule compliance, visual analysis, or proof of AI authorship. v0.2 does not change its scoring algorithm.
+For text-only requests, before/after text is sufficient evidence. For plans without source, label outcomes as planned, not applied. The optional Slop Meter remains a comedic source heuristic; its score is not rule compliance, visual analysis, or proof of AI authorship. Meter/scoring versions are separate from this specification version. Compare only compatible reports and state source coverage and any visual checks not performed.
