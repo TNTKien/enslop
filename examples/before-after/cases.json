@@ -1,0 +1,5 @@
+[
+  {"id":"landing","name":"A notebook, now a platform","description":"Same local notebook. Considerably more ambition.","archetype":"cosmic-ai","scope":["ui","copy","motion"],"pageType":"marketing"},
+  {"id":"dashboard","name":"Every checkbox is an insight","description":"Three sample tasks, presented with enterprise confidence.","archetype":"violet-dashboard","scope":["ui","copy","motion"],"pageType":"dashboard"},
+  {"id":"copy","name":"The copy department has arrived","description":"A copy-only pass: identical styles, links and factual details.","archetype":"enterprise-template","scope":["copy"],"pageType":"marketing"}
+]

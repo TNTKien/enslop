@@ -1,0 +1,9 @@
+{
+  "specVersion": "0.2",
+  "archetype": "enterprise-template",
+  "intensity": 2,
+  "scope": [
+    "copy"
+  ],
+  "pageType": "marketing"
+}

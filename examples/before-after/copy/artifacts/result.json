@@ -1,0 +1,61 @@
+{
+  "result_version": "1.0",
+  "plan_id": "aefb62d64c59c7a5dee4415f28208f16d73e169d7f2d21ae0aea0ced94bd2583",
+  "source_snapshot": "161c896d0bdac8829c19e4ca0e5d8bb95dcd5380490d824519e419440e93f1a4",
+  "reviewer": "Enslop prepared-example builder (source checks only)",
+  "rules": [
+    {
+      "rule_id": "inflate-marketing-copy",
+      "status": "applied",
+      "files": [
+        "index.html"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "inject-ai-buzzwords",
+      "status": "applied",
+      "files": [
+        "index.html"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    }
+  ],
+  "checks": [
+    {
+      "id": "scope",
+      "status": "pass",
+      "evidence": "Builder compares changed files with the plan and preserves executable scripts."
+    },
+    {
+      "id": "functionality",
+      "status": "not-run",
+      "evidence": "Browser journeys have not been exercised by this builder."
+    },
+    {
+      "id": "claims",
+      "status": "pass",
+      "evidence": "Builder permits only two prepared presentation-copy replacements; task counts, operational labels and factual details remain identical."
+    },
+    {
+      "id": "accessibility",
+      "status": "not-run",
+      "evidence": "Rendered contrast and keyboard review pending."
+    },
+    {
+      "id": "responsive",
+      "status": "not-run",
+      "evidence": "Rendered viewport review pending."
+    },
+    {
+      "id": "reduced-motion",
+      "status": "not-applicable",
+      "evidence": "Copy-only example changes no effects."
+    },
+    {
+      "id": "project-checks",
+      "status": "pass",
+      "evidence": "Builder assertions: same scripts, same markup except heading/intro, identical styles for copy-only; successful plan and compatible before/after source comparison."
+    }
+  ]
+}

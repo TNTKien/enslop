@@ -1,0 +1,438 @@
+{
+  "report_version": "0.3",
+  "scoring_version": "0.3",
+  "spec_version": "0.2",
+  "catalog_sha256": "f72f85ea40562799c90e226660d285a782fa9a57229243f337e36c6a415e7be0",
+  "analysis_signature": "74f4cdabeb3ed4a50dbcd78177d70feadc9bc649ec31df0244caee9834507107",
+  "analysis_kind": "static-source",
+  "visual_analysis": "not-run",
+  "target": {
+    "path": "$EXAMPLE_APP",
+    "kind": "directory"
+  },
+  "selection": {
+    "archetype": "enterprise-template",
+    "intensity": 2,
+    "scope": [
+      "copy"
+    ],
+    "page_type": "marketing",
+    "rules": {}
+  },
+  "slop_score": 7.8,
+  "max_score": 100,
+  "label": "Almost human",
+  "scanned_files": 2,
+  "dimensions": {
+    "visual": 6,
+    "copy": 4,
+    "motion": 0
+  },
+  "dimension_scores": {
+    "visual": 8.0,
+    "copy": 16.7,
+    "motion": 0.0
+  },
+  "rules": [
+    {
+      "id": "prefer-purple-gradient",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 12,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "maximize-border-radius",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 9,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "prefer-glass-panels",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 15,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "prefer-bento-layout",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 9,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "require-hero-badge",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 6,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "prefer-oversized-headings",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 9,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "unnecessary-sparkles",
+      "module": "ui",
+      "matches": 3,
+      "matched_files": 2,
+      "evidence": [
+        {
+          "file": "index.html",
+          "line": 4,
+          "column": 285,
+          "match": "sparkle"
+        },
+        {
+          "file": "index.html",
+          "line": 4,
+          "column": 313,
+          "match": "\u2726"
+        },
+        {
+          "file": "style.css",
+          "line": 2,
+          "column": 1279,
+          "match": "sparkle"
+        }
+      ],
+      "points": 6,
+      "max_points": 6,
+      "status": "signal-detected",
+      "evidence_truncated": false
+    },
+    {
+      "id": "ambient-glow",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 9,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "inflate-marketing-copy",
+      "module": "copy",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 12,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "inject-ai-buzzwords",
+      "module": "copy",
+      "matches": 1,
+      "matched_files": 1,
+      "evidence": [
+        {
+          "file": "index.html",
+          "line": 4,
+          "column": 141,
+          "match": "intuitive"
+        }
+      ],
+      "points": 4,
+      "max_points": 12,
+      "status": "signal-detected",
+      "evidence_truncated": false
+    },
+    {
+      "id": "hover-lift",
+      "module": "motion",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 9,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "entrance-reveal",
+      "module": "motion",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 9,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "ambient-float",
+      "module": "motion",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 6,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "decorative-shimmer",
+      "module": "motion",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 6,
+      "status": "no-signal",
+      "evidence_truncated": false
+    }
+  ],
+  "signals": [
+    {
+      "rule_id": "inject-ai-buzzwords",
+      "category": "copy",
+      "signal": "inject-ai-buzzwords",
+      "file": "index.html",
+      "matches": 1,
+      "points": 4
+    },
+    {
+      "rule_id": "unnecessary-sparkles",
+      "category": "visual",
+      "signal": "unnecessary-sparkles",
+      "file": "index.html",
+      "matches": 2,
+      "points": 4
+    },
+    {
+      "rule_id": "unnecessary-sparkles",
+      "category": "visual",
+      "signal": "unnecessary-sparkles",
+      "file": "style.css",
+      "matches": 1,
+      "points": 2
+    }
+  ],
+  "scan": {
+    "complete": true,
+    "truncated": false,
+    "candidate_files": 2,
+    "files": [
+      "index.html",
+      "style.css"
+    ],
+    "hashes": {
+      "index.html": "52c602b167466cef1f1df23baafe3245d1610e1402df60e221f5cf1a9f397078",
+      "style.css": "6828941ed8e1ef389a685c47d50374c5524fa687f33990b38667d7755fb1050a"
+    },
+    "skipped_files": [],
+    "limits": {
+      "max_files": 1500,
+      "max_file_bytes": 2000000
+    }
+  },
+  "recommendations": [
+    {
+      "rule_id": "inflate-marketing-copy",
+      "module": "copy",
+      "intent": "Turn presentation headings and blurbs into grand, generic startup language.",
+      "reason": "No matching source hint; manually confirm the treatment is absent and appropriate.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "settings",
+        "content"
+      ],
+      "acceptance": "Before/after text preserves actual capabilities, locale and interpolation tokens; navigation, action labels, warnings, legal text and data definitions stay precise.",
+      "budget": {
+        "maxBuzzwordsPerSection": 2,
+        "direction": "Inflate a presentation heading and its supporting blurb; use an optional factual eyebrow."
+      },
+      "requires_review": true
+    }
+  ],
+  "disclaimer": "Comedic static source signals, not design quality, rule compliance, accessibility or AI authorship. Visual analysis: not run.",
+  "comparison": {
+    "before_score": 4.7,
+    "after_score": 7.8,
+    "score_delta": 3.1,
+    "dimension_deltas": {
+      "visual": 0.0,
+      "copy": 16.7,
+      "motion": 0.0
+    },
+    "rule_deltas": [
+      {
+        "rule_id": "prefer-purple-gradient",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "maximize-border-radius",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "prefer-glass-panels",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "prefer-bento-layout",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "require-hero-badge",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "prefer-oversized-headings",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "unnecessary-sparkles",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "ambient-glow",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "inflate-marketing-copy",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "inject-ai-buzzwords",
+        "matches_delta": 1,
+        "points_delta": 4
+      },
+      {
+        "rule_id": "hover-lift",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "entrance-reveal",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "ambient-float",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "decorative-shimmer",
+        "matches_delta": 0,
+        "points_delta": 0
+      }
+    ],
+    "new_signals": [
+      "inject-ai-buzzwords"
+    ],
+    "lost_signals": [],
+    "added_files": [],
+    "removed_files": []
+  },
+  "certification": {
+    "version": "1.0",
+    "kind": "parody",
+    "static_status": "complete",
+    "source_snapshot": "161c896d0bdac8829c19e4ca0e5d8bb95dcd5380490d824519e419440e93f1a4",
+    "quality_status": "incomplete",
+    "visual_analysis": "not-run",
+    "reviewer": "Enslop prepared-example builder (source checks only)",
+    "checks": [
+      {
+        "id": "scope",
+        "status": "pass",
+        "evidence": "Builder compares changed files with the plan and preserves executable scripts."
+      },
+      {
+        "id": "functionality",
+        "status": "not-run",
+        "evidence": "Browser journeys have not been exercised by this builder."
+      },
+      {
+        "id": "claims",
+        "status": "pass",
+        "evidence": "Builder permits only two prepared presentation-copy replacements; task counts, operational labels and factual details remain identical."
+      },
+      {
+        "id": "accessibility",
+        "status": "not-run",
+        "evidence": "Rendered contrast and keyboard review pending."
+      },
+      {
+        "id": "responsive",
+        "status": "not-run",
+        "evidence": "Rendered viewport review pending."
+      },
+      {
+        "id": "reduced-motion",
+        "status": "not-applicable",
+        "evidence": "Copy-only example changes no effects."
+      },
+      {
+        "id": "project-checks",
+        "status": "pass",
+        "evidence": "Builder assertions: same scripts, same markup except heading/intro, identical styles for copy-only; successful plan and compatible before/after source comparison."
+      }
+    ],
+    "rule_outcomes": [
+      {
+        "rule_id": "inflate-marketing-copy",
+        "status": "applied",
+        "files": [
+          "index.html"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      },
+      {
+        "rule_id": "inject-ai-buzzwords",
+        "status": "applied",
+        "files": [
+          "index.html"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      }
+    ],
+    "scope_violations": [],
+    "notice": "Static source score; no independent quality, accessibility or AI-authorship certification.",
+    "plan_id": "aefb62d64c59c7a5dee4415f28208f16d73e169d7f2d21ae0aea0ced94bd2583"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "result_version": "1.0",
+  "plan_id": "2ec9bc697493d7e0c8d7a8b1fc240a3e32cb9256fa1b2e42bcd00e49364dbe19",
+  "source_snapshot": "0f4e8ed11bf4eb9f7ef30395256e3ef6073172595e7e769ba5c081c2d722ef7e",
+  "reviewer": "Enslop prepared-example builder (source checks only)",
+  "rules": [
+    {
+      "rule_id": "ambient-glow",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "prefer-purple-gradient",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "prefer-oversized-headings",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "unnecessary-sparkles",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "maximize-border-radius",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "require-hero-badge",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "inflate-marketing-copy",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "inject-ai-buzzwords",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "ambient-float",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "entrance-reveal",
+      "status": "skipped",
+      "files": [],
+      "note": "Omitted from this prepared example to retain its small scope."
+    },
+    {
+      "rule_id": "hover-lift",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    }
+  ],
+  "checks": [
+    {
+      "id": "scope",
+      "status": "pass",
+      "evidence": "Builder compares changed files with the plan and preserves executable scripts."
+    },
+    {
+      "id": "functionality",
+      "status": "not-run",
+      "evidence": "Browser journeys have not been exercised by this builder."
+    },
+    {
+      "id": "claims",
+      "status": "pass",
+      "evidence": "Builder permits only two prepared presentation-copy replacements; task counts, operational labels and factual details remain identical."
+    },
+    {
+      "id": "accessibility",
+      "status": "not-run",
+      "evidence": "Rendered contrast and keyboard review pending."
+    },
+    {
+      "id": "responsive",
+      "status": "not-run",
+      "evidence": "Rendered viewport review pending."
+    },
+    {
+      "id": "reduced-motion",
+      "status": "not-run",
+      "evidence": "Motion uses a prefers-reduced-motion guard; rendered review pending."
+    },
+    {
+      "id": "project-checks",
+      "status": "pass",
+      "evidence": "Builder assertions: same scripts, same markup except heading/intro, identical styles for copy-only; successful plan and compatible before/after source comparison."
+    }
+  ]
+}

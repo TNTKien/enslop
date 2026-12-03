@@ -1,0 +1,11 @@
+{
+  "specVersion": "0.2",
+  "archetype": "violet-dashboard",
+  "intensity": 2,
+  "scope": [
+    "ui",
+    "copy",
+    "motion"
+  ],
+  "pageType": "dashboard"
+}

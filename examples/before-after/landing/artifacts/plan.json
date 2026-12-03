@@ -1,0 +1,652 @@
+{
+  "manifest_version": "0.4",
+  "engine_version": "1.0.0",
+  "status": "planned",
+  "source_modified": false,
+  "target": {
+    "path": "$EXAMPLE_APP",
+    "kind": "directory"
+  },
+  "config": {
+    "path": null,
+    "sha256": null
+  },
+  "requested": {
+    "archetype": "cosmic-ai",
+    "intensity": 2,
+    "scope": [
+      "ui",
+      "copy",
+      "motion"
+    ],
+    "pageType": "marketing"
+  },
+  "selection": {
+    "archetype": "cosmic-ai",
+    "intensity": 2,
+    "scope": [
+      "ui",
+      "copy",
+      "motion"
+    ],
+    "page_type": "marketing",
+    "rules": {}
+  },
+  "direction": {
+    "name": "The Future Has a Gradient",
+    "ui": "Deep navy or black chrome, neon violet/cyan aura, oversized gradient headline and decorative stars or orbs.",
+    "copy": "The next era and a universe of possibilities, tied to existing functionality. Never imply nonexistent AI features.",
+    "motion": "Slow ambient drift, luminous shimmer and staged entrances within the selected loop budget."
+  },
+  "constraints": {
+    "locale": "auto",
+    "protected_areas": [
+      "api",
+      "auth",
+      "authentication",
+      "billing",
+      "legal",
+      "migrations",
+      "payment",
+      "payments",
+      "security"
+    ],
+    "exclude": [],
+    "preserve_functionality": true,
+    "avoid_fake_claims": true,
+    "respect_reduced_motion": true
+  },
+  "editable_files": [
+    "app.js",
+    "index.html",
+    "style.css"
+  ],
+  "excluded_files": [],
+  "tasks": [
+    {
+      "rule_id": "ambient-glow",
+      "module": "ui",
+      "status": "planned",
+      "intent": "Add a static gradient wash, halo or soft-focus orb to nonessential background chrome.",
+      "acceptance": "The glow stays behind readable content, cannot intercept input and remains static unless the motion module is active.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "content"
+      ],
+      "budget": {
+        "treatmentsPerScreen": [
+          4,
+          6
+        ]
+      },
+      "source_signal": "no-signal",
+      "candidate_files": [
+        "index.html",
+        "style.css"
+      ],
+      "requires_inspection": true
+    },
+    {
+      "rule_id": "prefer-purple-gradient",
+      "module": "ui",
+      "status": "planned",
+      "intent": "Use a familiar violet/indigo/cyan gradient accent adapted to the archetype and existing theme.",
+      "acceptance": "One identifiable accent on an existing heading, action or chrome region; readable text and focus states remain. Enterprise uses a small indigo accent, not a full cosmic backdrop.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "settings",
+        "content"
+      ],
+      "budget": {
+        "treatmentsPerScreen": [
+          4,
+          6
+        ]
+      },
+      "source_signal": "no-signal",
+      "candidate_files": [
+        "index.html",
+        "style.css"
+      ],
+      "requires_inspection": true
+    },
+    {
+      "rule_id": "prefer-oversized-headings",
+      "module": "ui",
+      "status": "planned",
+      "intent": "Make an existing hero headline theatrically large and polished.",
+      "acceptance": "The headline dominates while wrapping at narrow widths and enlarged text sizes; semantic heading order and existing wording remain intact in UI-only runs.",
+      "page_types": [
+        "marketing"
+      ],
+      "budget": {
+        "treatmentsPerScreen": [
+          4,
+          6
+        ]
+      },
+      "source_signal": "no-signal",
+      "candidate_files": [
+        "index.html",
+        "style.css"
+      ],
+      "requires_inspection": true
+    },
+    {
+      "rule_id": "unnecessary-sparkles",
+      "module": "ui",
+      "status": "planned",
+      "intent": "Add a shameless decorative sparkle or tinted icon container in surrounding chrome.",
+      "acceptance": "Decoration is identifiable, hidden from assistive technology when redundant, and does not alter accessible labels, status meaning or reading content.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "settings",
+        "content"
+      ],
+      "budget": {
+        "treatmentsPerScreen": [
+          4,
+          6
+        ]
+      },
+      "source_signal": "signal-detected",
+      "candidate_files": [
+        "index.html",
+        "style.css"
+      ],
+      "requires_inspection": true
+    },
+    {
+      "rule_id": "maximize-border-radius",
+      "module": "ui",
+      "status": "planned",
+      "intent": "Give existing surfaces comically friendly rounding and pill treatment.",
+      "acceptance": "Existing cards or controls share an exaggerated radius token without clipping content, shrinking targets or hiding focus outlines; transaction regions get minimal static rounding.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "settings",
+        "content",
+        "transaction"
+      ],
+      "budget": {
+        "treatmentsPerScreen": [
+          4,
+          6
+        ]
+      },
+      "source_signal": "no-signal",
+      "candidate_files": [
+        "index.html",
+        "style.css"
+      ],
+      "requires_inspection": true
+    },
+    {
+      "rule_id": "require-hero-badge",
+      "module": "ui",
+      "status": "planned",
+      "intent": "Style an existing factual eyebrow as an excessively polished hero pill.",
+      "acceptance": "An existing hero and factual label get a pill treatment. If no suitable text exists, skip in a UI-only run; new presentation copy requires the copy module. No invented version, endorsement or AI claim.",
+      "page_types": [
+        "marketing"
+      ],
+      "budget": {
+        "treatmentsPerScreen": [
+          4,
+          6
+        ]
+      },
+      "source_signal": "no-signal",
+      "candidate_files": [
+        "index.html",
+        "style.css"
+      ],
+      "requires_inspection": true
+    },
+    {
+      "rule_id": "inflate-marketing-copy",
+      "module": "copy",
+      "status": "planned",
+      "intent": "Turn presentation headings and blurbs into grand, generic startup language.",
+      "acceptance": "Before/after text preserves actual capabilities, locale and interpolation tokens; navigation, action labels, warnings, legal text and data definitions stay precise.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "settings",
+        "content"
+      ],
+      "budget": {
+        "maxBuzzwordsPerSection": 2,
+        "direction": "Inflate a presentation heading and its supporting blurb; use an optional factual eyebrow."
+      },
+      "source_signal": "no-signal",
+      "candidate_files": [
+        "index.html"
+      ],
+      "requires_inspection": true
+    },
+    {
+      "rule_id": "inject-ai-buzzwords",
+      "module": "copy",
+      "status": "planned",
+      "intent": "Sprinkle archetype-appropriate buzzwords into presentation copy within the intensity limit.",
+      "acceptance": "The final section stays within the buzzword cap, remains understandable in its existing locale, and makes no new objective or AI capability claims.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "settings",
+        "content"
+      ],
+      "budget": {
+        "maxBuzzwordsPerSection": 2,
+        "direction": "Inflate a presentation heading and its supporting blurb; use an optional factual eyebrow."
+      },
+      "source_signal": "no-signal",
+      "candidate_files": [
+        "index.html"
+      ],
+      "requires_inspection": true
+    },
+    {
+      "rule_id": "ambient-float",
+      "module": "motion",
+      "status": "planned",
+      "intent": "Float an existing nonessential background decoration very slowly.",
+      "acceptance": "Only decorative transform/opacity changes loop, within the visible-loop cap; reduced motion stops them and no overlay intercepts input. Skip when no suitable decoration exists in a motion-only run.",
+      "page_types": [
+        "marketing"
+      ],
+      "budget": {
+        "maxVisibleLoops": 1,
+        "maxHoverLiftPx": 4,
+        "direction": "Hover and an entrance, with at most one ambient or shimmer loop visible at once."
+      },
+      "source_signal": "no-signal",
+      "candidate_files": [
+        "index.html",
+        "style.css"
+      ],
+      "requires_inspection": true
+    },
+    {
+      "rule_id": "entrance-reveal",
+      "module": "motion",
+      "status": "planned",
+      "intent": "Introduce nonessential chrome with a short opacity/transform entrance.",
+      "acceptance": "Content is usable without animation or JavaScript, reduced motion removes the effect, and primary reading/editing surfaces are not delayed or animated.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "settings",
+        "content"
+      ],
+      "budget": {
+        "maxVisibleLoops": 1,
+        "maxHoverLiftPx": 4,
+        "direction": "Hover and an entrance, with at most one ambient or shimmer loop visible at once."
+      },
+      "source_signal": "no-signal",
+      "candidate_files": [
+        "index.html",
+        "style.css"
+      ],
+      "requires_inspection": true
+    },
+    {
+      "rule_id": "hover-lift",
+      "module": "motion",
+      "status": "planned",
+      "intent": "Give safe existing cards or controls an unnecessarily polished hover lift.",
+      "acceptance": "Transform displacement stays within the intensity cap; keyboard focus and touch use work without hover, and reduced motion disables the movement.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "settings",
+        "content"
+      ],
+      "budget": {
+        "maxVisibleLoops": 1,
+        "maxHoverLiftPx": 4,
+        "direction": "Hover and an entrance, with at most one ambient or shimmer loop visible at once."
+      },
+      "source_signal": "no-signal",
+      "candidate_files": [
+        "index.html",
+        "style.css"
+      ],
+      "requires_inspection": true
+    }
+  ],
+  "skipped_rules": [
+    {
+      "rule_id": "prefer-glass-panels",
+      "reason": "intensity-budget"
+    },
+    {
+      "rule_id": "prefer-bento-layout",
+      "reason": "intensity-budget"
+    },
+    {
+      "rule_id": "decorative-shimmer",
+      "reason": "intensity-budget"
+    }
+  ],
+  "checks": [
+    "Inspect repository instructions and confirm each candidate is a presentation surface.",
+    "Preserve behavior, data, authentication, payments, factual claims, locale and operational labels.",
+    "Verify applicable layout, keyboard, contrast and reduced-motion criteria; record checks not run.",
+    "Run the project's relevant existing checks, inspect the diff, then compare with the plan baseline."
+  ],
+  "baseline": {
+    "report_version": "0.3",
+    "scoring_version": "0.3",
+    "spec_version": "0.2",
+    "catalog_sha256": "f72f85ea40562799c90e226660d285a782fa9a57229243f337e36c6a415e7be0",
+    "analysis_signature": "74f4cdabeb3ed4a50dbcd78177d70feadc9bc649ec31df0244caee9834507107",
+    "analysis_kind": "static-source",
+    "visual_analysis": "not-run",
+    "target": {
+      "path": "$EXAMPLE_APP",
+      "kind": "directory"
+    },
+    "selection": {
+      "archetype": "cosmic-ai",
+      "intensity": 2,
+      "scope": [
+        "ui",
+        "copy",
+        "motion"
+      ],
+      "page_type": "marketing",
+      "rules": {}
+    },
+    "slop_score": 4.7,
+    "max_score": 100,
+    "label": "Almost human",
+    "scanned_files": 3,
+    "dimensions": {
+      "visual": 6,
+      "copy": 0,
+      "motion": 0
+    },
+    "dimension_scores": {
+      "visual": 8.0,
+      "copy": 0.0,
+      "motion": 0.0
+    },
+    "rules": [
+      {
+        "id": "prefer-purple-gradient",
+        "module": "ui",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 12,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "maximize-border-radius",
+        "module": "ui",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 9,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "prefer-glass-panels",
+        "module": "ui",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 15,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "prefer-bento-layout",
+        "module": "ui",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 9,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "require-hero-badge",
+        "module": "ui",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 6,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "prefer-oversized-headings",
+        "module": "ui",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 9,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "unnecessary-sparkles",
+        "module": "ui",
+        "matches": 3,
+        "matched_files": 2,
+        "evidence": [
+          {
+            "file": "index.html",
+            "line": 5,
+            "column": 248,
+            "match": "sparkle"
+          },
+          {
+            "file": "index.html",
+            "line": 5,
+            "column": 276,
+            "match": "\u2726"
+          },
+          {
+            "file": "style.css",
+            "line": 2,
+            "column": 1279,
+            "match": "sparkle"
+          }
+        ],
+        "points": 6,
+        "max_points": 6,
+        "status": "signal-detected",
+        "evidence_truncated": false
+      },
+      {
+        "id": "ambient-glow",
+        "module": "ui",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 9,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "inflate-marketing-copy",
+        "module": "copy",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 12,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "inject-ai-buzzwords",
+        "module": "copy",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 12,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "hover-lift",
+        "module": "motion",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 9,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "entrance-reveal",
+        "module": "motion",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 9,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "ambient-float",
+        "module": "motion",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 6,
+        "status": "no-signal",
+        "evidence_truncated": false
+      },
+      {
+        "id": "decorative-shimmer",
+        "module": "motion",
+        "matches": 0,
+        "matched_files": 0,
+        "evidence": [],
+        "points": 0,
+        "max_points": 6,
+        "status": "no-signal",
+        "evidence_truncated": false
+      }
+    ],
+    "signals": [
+      {
+        "rule_id": "unnecessary-sparkles",
+        "category": "visual",
+        "signal": "unnecessary-sparkles",
+        "file": "index.html",
+        "matches": 2,
+        "points": 4
+      },
+      {
+        "rule_id": "unnecessary-sparkles",
+        "category": "visual",
+        "signal": "unnecessary-sparkles",
+        "file": "style.css",
+        "matches": 1,
+        "points": 2
+      }
+    ],
+    "scan": {
+      "complete": true,
+      "truncated": false,
+      "candidate_files": 3,
+      "files": [
+        "app.js",
+        "index.html",
+        "style.css"
+      ],
+      "hashes": {
+        "app.js": "205efa2e1c805d808052f704b1b32439beef1b03b8e7b3c07dcbd66ff8e3ef00",
+        "index.html": "c6b8528bf868e467718d791d3c5f7b2ce0a36939e6b783427db3f6e4cef9d631",
+        "style.css": "6828941ed8e1ef389a685c47d50374c5524fa687f33990b38667d7755fb1050a"
+      },
+      "skipped_files": [],
+      "limits": {
+        "max_files": 1500,
+        "max_file_bytes": 2000000
+      }
+    },
+    "recommendations": [
+      {
+        "rule_id": "ambient-glow",
+        "module": "ui",
+        "intent": "Add a static gradient wash, halo or soft-focus orb to nonessential background chrome.",
+        "reason": "No matching source hint; manually confirm the treatment is absent and appropriate.",
+        "page_types": [
+          "marketing",
+          "dashboard",
+          "content"
+        ],
+        "acceptance": "The glow stays behind readable content, cannot intercept input and remains static unless the motion module is active.",
+        "budget": {
+          "treatmentsPerScreen": [
+            4,
+            6
+          ]
+        },
+        "requires_review": true
+      },
+      {
+        "rule_id": "inflate-marketing-copy",
+        "module": "copy",
+        "intent": "Turn presentation headings and blurbs into grand, generic startup language.",
+        "reason": "No matching source hint; manually confirm the treatment is absent and appropriate.",
+        "page_types": [
+          "marketing",
+          "dashboard",
+          "settings",
+          "content"
+        ],
+        "acceptance": "Before/after text preserves actual capabilities, locale and interpolation tokens; navigation, action labels, warnings, legal text and data definitions stay precise.",
+        "budget": {
+          "maxBuzzwordsPerSection": 2,
+          "direction": "Inflate a presentation heading and its supporting blurb; use an optional factual eyebrow."
+        },
+        "requires_review": true
+      },
+      {
+        "rule_id": "ambient-float",
+        "module": "motion",
+        "intent": "Float an existing nonessential background decoration very slowly.",
+        "reason": "No matching source hint; manually confirm the treatment is absent and appropriate.",
+        "page_types": [
+          "marketing"
+        ],
+        "acceptance": "Only decorative transform/opacity changes loop, within the visible-loop cap; reduced motion stops them and no overlay intercepts input. Skip when no suitable decoration exists in a motion-only run.",
+        "budget": {
+          "maxVisibleLoops": 1,
+          "maxHoverLiftPx": 4,
+          "direction": "Hover and an entrance, with at most one ambient or shimmer loop visible at once."
+        },
+        "requires_review": true
+      }
+    ],
+    "disclaimer": "Comedic static source signals, not design quality, rule compliance, accessibility or AI authorship. Visual analysis: not run."
+  },
+  "plan_id": "2ec9bc697493d7e0c8d7a8b1fc240a3e32cb9256fa1b2e42bcd00e49364dbe19"
+}

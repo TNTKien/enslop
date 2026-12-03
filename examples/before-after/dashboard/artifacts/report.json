@@ -1,0 +1,632 @@
+{
+  "report_version": "0.3",
+  "scoring_version": "0.3",
+  "spec_version": "0.2",
+  "catalog_sha256": "f72f85ea40562799c90e226660d285a782fa9a57229243f337e36c6a415e7be0",
+  "analysis_signature": "74f4cdabeb3ed4a50dbcd78177d70feadc9bc649ec31df0244caee9834507107",
+  "analysis_kind": "static-source",
+  "visual_analysis": "not-run",
+  "target": {
+    "path": "$EXAMPLE_APP",
+    "kind": "directory"
+  },
+  "selection": {
+    "archetype": "violet-dashboard",
+    "intensity": 2,
+    "scope": [
+      "ui",
+      "copy",
+      "motion"
+    ],
+    "page_type": "dashboard",
+    "rules": {}
+  },
+  "slop_score": 26.4,
+  "max_score": 100,
+  "label": "Suspiciously polished",
+  "scanned_files": 3,
+  "dimensions": {
+    "visual": 27,
+    "copy": 4,
+    "motion": 3
+  },
+  "dimension_scores": {
+    "visual": 36.0,
+    "copy": 16.7,
+    "motion": 10.0
+  },
+  "rules": [
+    {
+      "id": "prefer-purple-gradient",
+      "module": "ui",
+      "matches": 2,
+      "matched_files": 1,
+      "evidence": [
+        {
+          "file": "style.css",
+          "line": 9,
+          "column": 18,
+          "match": "linear-gradient("
+        },
+        {
+          "file": "style.css",
+          "line": 10,
+          "column": 87,
+          "match": "radial-gradient("
+        }
+      ],
+      "points": 8,
+      "max_points": 12,
+      "status": "signal-detected",
+      "evidence_truncated": false
+    },
+    {
+      "id": "maximize-border-radius",
+      "module": "ui",
+      "matches": 1,
+      "matched_files": 1,
+      "evidence": [
+        {
+          "file": "style.css",
+          "line": 8,
+          "column": 27,
+          "match": "border-radius:28px"
+        }
+      ],
+      "points": 3,
+      "max_points": 9,
+      "status": "signal-detected",
+      "evidence_truncated": false
+    },
+    {
+      "id": "prefer-glass-panels",
+      "module": "ui",
+      "matches": 2,
+      "matched_files": 1,
+      "evidence": [
+        {
+          "file": "style.css",
+          "line": 13,
+          "column": 11,
+          "match": "backdrop-filter"
+        },
+        {
+          "file": "style.css",
+          "line": 13,
+          "column": 53,
+          "match": "backdrop-filter"
+        }
+      ],
+      "points": 10,
+      "max_points": 15,
+      "status": "signal-detected",
+      "evidence_truncated": false
+    },
+    {
+      "id": "prefer-bento-layout",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 9,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "require-hero-badge",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 6,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "prefer-oversized-headings",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 9,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "unnecessary-sparkles",
+      "module": "ui",
+      "matches": 4,
+      "matched_files": 2,
+      "evidence": [
+        {
+          "file": "index.html",
+          "line": 4,
+          "column": 217,
+          "match": "sparkle"
+        },
+        {
+          "file": "index.html",
+          "line": 4,
+          "column": 245,
+          "match": "\u2726"
+        },
+        {
+          "file": "style.css",
+          "line": 2,
+          "column": 1279,
+          "match": "sparkle"
+        },
+        {
+          "file": "style.css",
+          "line": 11,
+          "column": 2,
+          "match": "sparkle"
+        }
+      ],
+      "points": 6,
+      "max_points": 6,
+      "status": "signal-detected",
+      "evidence_truncated": false
+    },
+    {
+      "id": "ambient-glow",
+      "module": "ui",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 9,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "inflate-marketing-copy",
+      "module": "copy",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 12,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "inject-ai-buzzwords",
+      "module": "copy",
+      "matches": 1,
+      "matched_files": 1,
+      "evidence": [
+        {
+          "file": "index.html",
+          "line": 4,
+          "column": 134,
+          "match": "intuitive"
+        }
+      ],
+      "points": 4,
+      "max_points": 12,
+      "status": "signal-detected",
+      "evidence_truncated": false
+    },
+    {
+      "id": "hover-lift",
+      "module": "motion",
+      "matches": 1,
+      "matched_files": 1,
+      "evidence": [
+        {
+          "file": "style.css",
+          "line": 14,
+          "column": 107,
+          "match": ":hover{transform:"
+        }
+      ],
+      "points": 3,
+      "max_points": 9,
+      "status": "signal-detected",
+      "evidence_truncated": false
+    },
+    {
+      "id": "entrance-reveal",
+      "module": "motion",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 9,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "ambient-float",
+      "module": "motion",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 6,
+      "status": "no-signal",
+      "evidence_truncated": false
+    },
+    {
+      "id": "decorative-shimmer",
+      "module": "motion",
+      "matches": 0,
+      "matched_files": 0,
+      "evidence": [],
+      "points": 0,
+      "max_points": 6,
+      "status": "no-signal",
+      "evidence_truncated": false
+    }
+  ],
+  "signals": [
+    {
+      "rule_id": "prefer-glass-panels",
+      "category": "visual",
+      "signal": "prefer-glass-panels",
+      "file": "style.css",
+      "matches": 2,
+      "points": 10
+    },
+    {
+      "rule_id": "prefer-purple-gradient",
+      "category": "visual",
+      "signal": "prefer-purple-gradient",
+      "file": "style.css",
+      "matches": 2,
+      "points": 8
+    },
+    {
+      "rule_id": "inject-ai-buzzwords",
+      "category": "copy",
+      "signal": "inject-ai-buzzwords",
+      "file": "index.html",
+      "matches": 1,
+      "points": 4
+    },
+    {
+      "rule_id": "unnecessary-sparkles",
+      "category": "visual",
+      "signal": "unnecessary-sparkles",
+      "file": "index.html",
+      "matches": 2,
+      "points": 4
+    },
+    {
+      "rule_id": "unnecessary-sparkles",
+      "category": "visual",
+      "signal": "unnecessary-sparkles",
+      "file": "style.css",
+      "matches": 2,
+      "points": 4
+    },
+    {
+      "rule_id": "hover-lift",
+      "category": "motion",
+      "signal": "hover-lift",
+      "file": "style.css",
+      "matches": 1,
+      "points": 3
+    },
+    {
+      "rule_id": "maximize-border-radius",
+      "category": "visual",
+      "signal": "maximize-border-radius",
+      "file": "style.css",
+      "matches": 1,
+      "points": 3
+    }
+  ],
+  "scan": {
+    "complete": true,
+    "truncated": false,
+    "candidate_files": 3,
+    "files": [
+      "app.js",
+      "index.html",
+      "style.css"
+    ],
+    "hashes": {
+      "app.js": "ec375eecfbc5e88c4207fd5c4a7e527f3d41d2a9cfc656795c49a342da2f20fa",
+      "index.html": "fcac85564928908edbbd28ce5e035776d6748900d64260575b3f10578d0e2741",
+      "style.css": "0821dca4b3e707a8c229ab143be00b1f5fe8c174853b7f2e36d0f7c087b76591"
+    },
+    "skipped_files": [],
+    "limits": {
+      "max_files": 1500,
+      "max_file_bytes": 2000000
+    }
+  },
+  "recommendations": [
+    {
+      "rule_id": "prefer-bento-layout",
+      "module": "ui",
+      "intent": "Rearrange existing features or real summary data into rounded tile groups.",
+      "reason": "No matching source hint; manually confirm the treatment is absent and appropriate.",
+      "page_types": [
+        "marketing",
+        "dashboard"
+      ],
+      "acceptance": "The grid uses existing content and preserves meaningful DOM order and responsive flow; no fabricated feature, metric or unnecessary section is added.",
+      "budget": {
+        "treatmentsPerScreen": [
+          4,
+          6
+        ]
+      },
+      "requires_review": true
+    },
+    {
+      "rule_id": "inflate-marketing-copy",
+      "module": "copy",
+      "intent": "Turn presentation headings and blurbs into grand, generic startup language.",
+      "reason": "No matching source hint; manually confirm the treatment is absent and appropriate.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "settings",
+        "content"
+      ],
+      "acceptance": "Before/after text preserves actual capabilities, locale and interpolation tokens; navigation, action labels, warnings, legal text and data definitions stay precise.",
+      "budget": {
+        "maxBuzzwordsPerSection": 2,
+        "direction": "Inflate a presentation heading and its supporting blurb; use an optional factual eyebrow."
+      },
+      "requires_review": true
+    },
+    {
+      "rule_id": "entrance-reveal",
+      "module": "motion",
+      "intent": "Introduce nonessential chrome with a short opacity/transform entrance.",
+      "reason": "No matching source hint; manually confirm the treatment is absent and appropriate.",
+      "page_types": [
+        "marketing",
+        "dashboard",
+        "settings",
+        "content"
+      ],
+      "acceptance": "Content is usable without animation or JavaScript, reduced motion removes the effect, and primary reading/editing surfaces are not delayed or animated.",
+      "budget": {
+        "maxVisibleLoops": 1,
+        "maxHoverLiftPx": 4,
+        "direction": "Hover and an entrance, with at most one ambient or shimmer loop visible at once."
+      },
+      "requires_review": true
+    }
+  ],
+  "disclaimer": "Comedic static source signals, not design quality, rule compliance, accessibility or AI authorship. Visual analysis: not run.",
+  "comparison": {
+    "before_score": 4.7,
+    "after_score": 26.4,
+    "score_delta": 21.7,
+    "dimension_deltas": {
+      "visual": 28.0,
+      "copy": 16.7,
+      "motion": 10.0
+    },
+    "rule_deltas": [
+      {
+        "rule_id": "prefer-purple-gradient",
+        "matches_delta": 2,
+        "points_delta": 8
+      },
+      {
+        "rule_id": "maximize-border-radius",
+        "matches_delta": 1,
+        "points_delta": 3
+      },
+      {
+        "rule_id": "prefer-glass-panels",
+        "matches_delta": 2,
+        "points_delta": 10
+      },
+      {
+        "rule_id": "prefer-bento-layout",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "require-hero-badge",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "prefer-oversized-headings",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "unnecessary-sparkles",
+        "matches_delta": 1,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "ambient-glow",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "inflate-marketing-copy",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "inject-ai-buzzwords",
+        "matches_delta": 1,
+        "points_delta": 4
+      },
+      {
+        "rule_id": "hover-lift",
+        "matches_delta": 1,
+        "points_delta": 3
+      },
+      {
+        "rule_id": "entrance-reveal",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "ambient-float",
+        "matches_delta": 0,
+        "points_delta": 0
+      },
+      {
+        "rule_id": "decorative-shimmer",
+        "matches_delta": 0,
+        "points_delta": 0
+      }
+    ],
+    "new_signals": [
+      "prefer-purple-gradient",
+      "maximize-border-radius",
+      "prefer-glass-panels",
+      "inject-ai-buzzwords",
+      "hover-lift"
+    ],
+    "lost_signals": [],
+    "added_files": [],
+    "removed_files": []
+  },
+  "certification": {
+    "version": "1.0",
+    "kind": "parody",
+    "static_status": "complete",
+    "source_snapshot": "acc0d87b9e0c45c9c9625dbcd4fec417148bdef6a535697948af24a86aafb5ef",
+    "quality_status": "incomplete",
+    "visual_analysis": "not-run",
+    "reviewer": "Enslop prepared-example builder (source checks only)",
+    "checks": [
+      {
+        "id": "scope",
+        "status": "pass",
+        "evidence": "Builder compares changed files with the plan and preserves executable scripts."
+      },
+      {
+        "id": "functionality",
+        "status": "not-run",
+        "evidence": "Browser journeys have not been exercised by this builder."
+      },
+      {
+        "id": "claims",
+        "status": "pass",
+        "evidence": "Builder permits only two prepared presentation-copy replacements; task counts, operational labels and factual details remain identical."
+      },
+      {
+        "id": "accessibility",
+        "status": "not-run",
+        "evidence": "Rendered contrast and keyboard review pending."
+      },
+      {
+        "id": "responsive",
+        "status": "not-run",
+        "evidence": "Rendered viewport review pending."
+      },
+      {
+        "id": "reduced-motion",
+        "status": "not-run",
+        "evidence": "Motion uses a prefers-reduced-motion guard; rendered review pending."
+      },
+      {
+        "id": "project-checks",
+        "status": "pass",
+        "evidence": "Builder assertions: same scripts, same markup except heading/intro, identical styles for copy-only; successful plan and compatible before/after source comparison."
+      }
+    ],
+    "rule_outcomes": [
+      {
+        "rule_id": "maximize-border-radius",
+        "status": "applied",
+        "files": [
+          "index.html",
+          "style.css"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      },
+      {
+        "rule_id": "prefer-bento-layout",
+        "status": "applied",
+        "files": [
+          "index.html",
+          "style.css"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      },
+      {
+        "rule_id": "unnecessary-sparkles",
+        "status": "applied",
+        "files": [
+          "index.html",
+          "style.css"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      },
+      {
+        "rule_id": "prefer-purple-gradient",
+        "status": "applied",
+        "files": [
+          "index.html",
+          "style.css"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      },
+      {
+        "rule_id": "prefer-glass-panels",
+        "status": "applied",
+        "files": [
+          "index.html",
+          "style.css"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      },
+      {
+        "rule_id": "ambient-glow",
+        "status": "applied",
+        "files": [
+          "index.html",
+          "style.css"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      },
+      {
+        "rule_id": "inflate-marketing-copy",
+        "status": "applied",
+        "files": [
+          "index.html",
+          "style.css"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      },
+      {
+        "rule_id": "inject-ai-buzzwords",
+        "status": "applied",
+        "files": [
+          "index.html",
+          "style.css"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      },
+      {
+        "rule_id": "hover-lift",
+        "status": "applied",
+        "files": [
+          "index.html",
+          "style.css"
+        ],
+        "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+      },
+      {
+        "rule_id": "entrance-reveal",
+        "status": "skipped",
+        "files": [],
+        "note": "Omitted from this prepared example to retain its small scope."
+      }
+    ],
+    "scope_violations": [],
+    "notice": "Static source score; no independent quality, accessibility or AI-authorship certification.",
+    "plan_id": "ef56554c6e27cec067f7db97a8ecddb564c53984d79af32a73f673969b2ec84d"
+  }
+}

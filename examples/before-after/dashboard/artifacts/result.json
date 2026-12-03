@@ -1,0 +1,132 @@
+{
+  "result_version": "1.0",
+  "plan_id": "ef56554c6e27cec067f7db97a8ecddb564c53984d79af32a73f673969b2ec84d",
+  "source_snapshot": "acc0d87b9e0c45c9c9625dbcd4fec417148bdef6a535697948af24a86aafb5ef",
+  "reviewer": "Enslop prepared-example builder (source checks only)",
+  "rules": [
+    {
+      "rule_id": "maximize-border-radius",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "prefer-bento-layout",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "unnecessary-sparkles",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "prefer-purple-gradient",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "prefer-glass-panels",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "ambient-glow",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "inflate-marketing-copy",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "inject-ai-buzzwords",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "hover-lift",
+      "status": "applied",
+      "files": [
+        "index.html",
+        "style.css"
+      ],
+      "note": "Prepared treatment in the example source; rendered acceptance remains unverified."
+    },
+    {
+      "rule_id": "entrance-reveal",
+      "status": "skipped",
+      "files": [],
+      "note": "Omitted from this prepared example to retain its small scope."
+    }
+  ],
+  "checks": [
+    {
+      "id": "scope",
+      "status": "pass",
+      "evidence": "Builder compares changed files with the plan and preserves executable scripts."
+    },
+    {
+      "id": "functionality",
+      "status": "not-run",
+      "evidence": "Browser journeys have not been exercised by this builder."
+    },
+    {
+      "id": "claims",
+      "status": "pass",
+      "evidence": "Builder permits only two prepared presentation-copy replacements; task counts, operational labels and factual details remain identical."
+    },
+    {
+      "id": "accessibility",
+      "status": "not-run",
+      "evidence": "Rendered contrast and keyboard review pending."
+    },
+    {
+      "id": "responsive",
+      "status": "not-run",
+      "evidence": "Rendered viewport review pending."
+    },
+    {
+      "id": "reduced-motion",
+      "status": "not-run",
+      "evidence": "Motion uses a prefers-reduced-motion guard; rendered review pending."
+    },
+    {
+      "id": "project-checks",
+      "status": "pass",
+      "evidence": "Builder assertions: same scripts, same markup except heading/intro, identical styles for copy-only; successful plan and compatible before/after source comparison."
+    }
+  ]
+}
