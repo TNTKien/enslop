@@ -1,0 +1,40 @@
+name: Validate Agent Skills
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  portable-skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate Agent Skills + Claude marketplace metadata
+        run: python scripts/validate_skills.py
+      - name: Run all tests
+        run: python -m unittest discover -s tests -v
+      - name: Build installable per-skill archives
+        run: python scripts/package_skills.py
+      - name: Verify ZIP packages
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import zipfile
+          for name in ('enslop-ui', 'enslop-copy', 'enslop-motion', 'enslop-max'):
+              path = Path('dist') / name / 'skill.zip'
+              with zipfile.ZipFile(path) as archive:
+                  assert archive.testzip() is None
+                  assert f'{name}/SKILL.md' in archive.namelist()
+          PY
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.20.0'
+      - name: Verify npx skills discovers every Enslop skill
+        run: |
+          npx --yes skills add . --list | tee /tmp/enslop-skills-list.txt
+          for name in enslop-ui enslop-copy enslop-motion enslop-max; do
+            grep -F "$name" /tmp/enslop-skills-list.txt
+          done

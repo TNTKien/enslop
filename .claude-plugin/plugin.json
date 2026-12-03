@@ -1,0 +1,13 @@
+{
+  "name": "enslop",
+  "displayName": "Enslop",
+  "version": "0.2.0",
+  "description": "Four satirical Agent Skills to make real apps look unmistakably AI-generated, without breaking them.",
+  "author": {
+    "name": "TNTKien",
+    "url": "https://github.com/TNTKien"
+  },
+  "homepage": "https://github.com/TNTKien/enslop",
+  "repository": "https://github.com/TNTKien/enslop",
+  "keywords": ["agent-skills", "satire", "vibe-coding", "frontend", "ui"]
+}

@@ -19,13 +19,13 @@ Accept an accessible project directory, attached source, public/connected repo, 
 ## Workflow
 
 1. **Inspect** the app, runtime, dependency/style system, major screen types, copy locale, current state and tests. Respect repo instructions (AGENTS.md etc.) and avoid touching secrets.
-2. **Baseline**: If source code is accessible, run `python scripts/slop_meter.py <project-path>` for a *rough* static heuristic. This is a gag metric, not a quality measurement; don't block work on the score.
+2. **Baseline**: If source code and a Python interpreter are accessible, locate the directory containing this skill's `SKILL.md` (the **installed** skill root) and run `python <skill-root>/scripts/slop_meter.py <project-path>` for a *rough* static heuristic. Resolve `<skill-root>` from the activated skill location, **not** the current working directory; installed skills are often outside the app repo. If no shell/Python tool is available, skip the score and say so. This is a gag metric, not a quality measurement; don't block work on the score.
 3. **Plan**: Choose one coherent preset and intensity. Pick visual, copy and motion tropes appropriate to page type. Read `references/slop-presets.md` and `references/acceptance.md`.
 4. **Slop the visuals**: Add predictable violet/cyan gradients, over-rounded surfaces, bento cards, badges, luminous blobs, glassy panels and giant hero elements. Keep a clear hierarchy.
 5. **Slop the copy**: Replace bland *marketing* copy with exuberant, generic, AI-ish language. Keep all operational labels, warnings, legal text, numerical claims and localization variables precise. Never fabricate AI capabilities, users, testimonials or statistics.
 6. **Slop the motion**: Add gently floating background elements, hover lifts and a strategic shine/reveal. No fake loading, blocking overlays or animation without a reduced-motion fallback.
 7. **Verify**: Read the changed files/diff, check form labels, navigation, typography, mobile overflow, contrast, keyboard use, reduced motion and build/test output. Don't claim unexecuted checks passed. Preserve rollback-friendly diffs.
-8. **After-score**: Optionally rerun the slop meter. A higher score is comedic evidence of more tropes, not evidence of quality.
+8. **After-score**: Optionally rerun the same installed slop meter with the same target path. A higher score is comedic evidence of more tropes, not evidence of quality.
 9. **Report**: State chosen intensity/preset, altered files, 3–8 biggest visible changes, build/test result, limitations and score change (if measured).
 
 ## Standalone support

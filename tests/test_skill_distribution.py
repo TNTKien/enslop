@@ -1,0 +1,51 @@
+"""Portable layout/metadata/archives, independent of any vendor's client."""
+
+import importlib.util
+import json
+import sys
+from pathlib import Path
+import tempfile
+import unittest
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+
+
+def import_from(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+validator = import_from(ROOT / "scripts/validate_skills.py", "validate_skills")
+packager = import_from(ROOT / "scripts/package_skills.py", "package_skills")
+
+
+class SkillDistributionTests(unittest.TestCase):
+    def test_all_four_skills_match_portable_spec(self):
+        self.assertEqual(validator.check(), [])
+
+    def test_each_zip_contains_one_complete_skill(self):
+        with tempfile.TemporaryDirectory() as folder:
+            files = packager.package(Path(folder))
+            self.assertEqual(len(files), 4)
+            for archive_path in files:
+                with zipfile.ZipFile(archive_path) as archive:
+                    members = archive.namelist()
+                    expected_root = archive_path.parent.name
+                    self.assertIn(f"{expected_root}/SKILL.md", members)
+                    self.assertEqual({m.split("/")[0] for m in members}, {expected_root})
+                    self.assertFalse(any(".." in Path(m).parts for m in members))
+                    self.assertTrue(any(m.endswith("/agents/openai.yaml") for m in members))
+
+    def test_claude_plugin_reuses_canonical_skills(self):
+        plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))
+        self.assertEqual(plugin["name"], "enslop")
+        self.assertNotIn("skills", plugin)  # Claude discovers the canonical skills/ folder
+        self.assertEqual({p.name for p in (ROOT / "skills").iterdir() if p.is_dir()}, validator.EXPECTED)
+
+
+if __name__ == "__main__":
+    unittest.main()

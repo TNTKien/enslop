@@ -1,74 +1,91 @@
-# Enslop — the anti-unslop skill collection
+# Enslop ✨
 
-**Make your app look as if an AI made it. On purpose.**
+**Because your app doesn't look AI-generated enough.**
 
-A satirical suite of reusable AI Agent Skills for turning bland, carefully-designed web apps into stereotypical AI-generated SaaS experiences — glowing violet gradients, bento grids, glassy cards, breathless marketing copy and gratuitous motion.
+Enslop is a satirical collection of four portable **Agent Skills** that deliberately give existing apps the unmistakable look of a one-prompt AI-generated SaaS: violet gradients, glass cards, bento grids, excessive pills, inflated startup copy, and overly enthusiastic motion.
 
-> **Designed to look cursed, not to become broken.** The skills preserve behavior, accessibility, factual claims and app security.
+> **Make it look AI-generated. Keep it actually usable.** The joke targets visual clichés, not users, security, functionality, or accessibility.
 
-## The four installable skills
+[Tiếng Việt](README.vi.md) · [Installation guide & compatibility](docs/INSTALL.md) · [Agent Skills open specification](https://agentskills.io/specification)
 
-| Skill | Job | Say this |
+## Install with the Skills CLI (recommended)
+
+The project uses the open Agent Skills layout (`skills/<name>/SKILL.md`), discoverable by the [Skills CLI](https://skills.sh/docs). Run from **your app's directory**:
+
+```bash
+# Discover all available skills before installing
+npx skills add TNTKien/enslop --list
+
+# Install interactively (choose skills + supported agents)
+npx skills add TNTKien/enslop
+
+# Install one skill for specific coding agents
+npx skills add TNTKien/enslop --skill enslop-max -a claude-code -a codex
+
+# Install globally instead of into the current project
+npx skills add TNTKien/enslop --skill enslop-max -g
+```
+
+`npx skills` currently requires **Node.js 22.20+**. The CLI can target Claude Code, Codex, Cursor, Gemini CLI, OpenCode, GitHub Copilot and other supported agents; installed skills are read by the **agent**, so availability is not guaranteed in every chat interface that uses a similarly named model. See [compatibility / manual installation](docs/INSTALL.md).
+
+### Claude Code plugin marketplace (alternative)
+
+Install all four skills as one Claude Code plugin:
+
+```bash
+claude plugin marketplace add TNTKien/enslop
+claude plugin install enslop@enslop
+```
+
+This route uses the checked-in `.claude-plugin/` manifests and the **same** canonical `skills/` directories, with no duplicate instructions. Individual skills can also be installed through `npx skills` instead. Do not install the same skills twice in a workspace unless you intend to maintain two copies.
+
+### Gemini CLI native installer (alternative)
+
+```bash
+gemini skills install https://github.com/TNTKien/enslop.git --path skills/enslop-max --scope workspace
+```
+
+Run once per desired skill directory (`enslop-ui`, `enslop-copy`, `enslop-motion`, or `enslop-max`).
+
+## Pick your poison
+
+| Skill | What it does | Try asking |
 | --- | --- | --- |
-| **Enslop UI** | Add AI-template visuals, hero sections, bento grids, purple gradients, round-everything cards | `Enslop this React UI, intensity 2.` |
-| **Enslop Copy** | Inject generic startup copy into headings and noncritical microcopy | `Biến phần headline này thành AI slop cấp độ 3.` |
-| **Enslop Motion** | Add ambient orbs, shimmer, hover lift and entrances | `Make the dashboard animations look painfully AI-generated.` |
-| **Enslop Max** | Do all three; includes standalone static Slop Meter | `Enslop this app, level 3, preset cosmic-ai. Don't break anything.` |
+| [`enslop-ui`](skills/enslop-ui/SKILL.md) | AI-template visuals, glass cards, gradient hero, giant rounded corners | `Enslop this React UI, intensity 2.` |
+| [`enslop-copy`](skills/enslop-copy/SKILL.md) | Comically generic but factually correct startup copy | `Make these landing-page headlines sound AI-written.` |
+| [`enslop-motion`](skills/enslop-motion/SKILL.md) | Floating orbs, shimmer, hover lift, reduced-motion-safe entrances | `Make the animations painfully AI-generated.` |
+| [`enslop-max`](skills/enslop-max/SKILL.md) | Full makeover + optional read-only Slop Meter | `Enslop this app, level 3, preset cosmic-ai. Keep it working.` |
 
-## Slop levels
+**Intensity:** `1` suspiciously polished · `2` certified AI slop (default) · `3` nuclear slop, still usable.
 
-- `1` — **Suspiciously polished:** just enough generic aesthetic to raise an eyebrow.
-- `2` — **Certified AI Slop:** maximal recognizable startup-template energy. Default.
-- `3` — **Nuclear Slop Singularity:** shocking density of coherent tropes; still functional.
+**Presets:** `generic-ai-saas`, `glassy-startup`, `violet-dashboard`, `cosmic-ai`, `enterprise-template`.
 
-## Presets (Enslop Max)
+## Slop Meter
 
-`generic-ai-saas`, `glassy-startup`, `violet-dashboard`, `cosmic-ai`, `enterprise-template`.
-
-## Installation
-
-Each skill is a standalone folder under `skills/`. Install only the skill(s) you want using your agent's skill-loader instructions. For a ZIP-based installer, package each skill **separately** as `skill.zip`; do not upload a ZIP containing multiple skills.
-
-For tools that load Skills from a local directory, use one `skills/<skill-name>/` directory at a time as the skill root, following that tool's instructions.
-
-## The Slop Meter
-
-In `skills/enslop-max/scripts/slop_meter.py`:
+`enslop-max` ships an optional, dependency-free, read-only Python tool:
 
 ```bash
 python skills/enslop-max/scripts/slop_meter.py /path/to/your/web-app
 python skills/enslop-max/scripts/slop_meter.py /path/to/your/web-app --json
 ```
 
-Read-only Python, stdlib only. Scans common frontend source files while ignoring build and dependency folders. `0–100` is a **humorous, heuristic trope score**, not a scientifically valid design assessment.
+These paths apply **when running from this repository**. After installing a skill elsewhere, resolve the `scripts/` directory relative to the installed skill's `SKILL.md`, not relative to the app. The `0–100` score is a humorous count of recurring tropes, **not** a design-quality or AI-authorship detector.
 
-## Suggested prompt
-
-```text
-Enslop this app at intensity 3 with the generic-ai-saas preset.
-Make it look like an AI vibe-coded it in one prompt:
-- violet-to-cyan gradients, giant glass cards and too many pills
-- pompous but factually accurate marketing copy
-- overproduced but reduced-motion-safe microinteractions
-Preserve all routes, forms, APIs, data, and responsiveness.
-Run available checks, then tell me the before/after Slop Score.
-```
-
-## How to work on it
-
-1. Add or refine visual cues in `enslop-ui/references`.
-2. Add a new copy trope in `enslop-copy/references`.
-3. Add a dependency-free motion recipe in `enslop-motion/references`.
-4. Expose presets and workflows through `enslop-max/`.
-5. Run the validator and package each skill separately.
-
-This is a parody/design exercise, not a recommendation to fabricate trust signals or intentionally degrade production software.
-
-## Packaging and testing
+## Distribute / contribute
 
 ```bash
+# Validate portable metadata, relative resources and Claude marketplace manifests
+python scripts/validate_skills.py
+
+# Run regression tests
 python -m unittest discover -s tests -v
-python /home/oai/skills/skill-creator/scripts/package_skill.py skills/enslop-ui dist/enslop-ui
+
+# Build four independent ZIP files, each containing one complete skill
+python scripts/package_skills.py
 ```
 
-The packaging script is part of the local ChatGPT skill-creator environment; use your platform's equivalent validator/packager if unavailable.
+Outputs: `dist/enslop-ui/skill.zip`, `dist/enslop-copy/skill.zip`, etc. ZIPs can be uploaded *individually* to compatible ZIP-based skill importers (for example, supported ChatGPT and Claude interfaces). Do not upload a multi-skill source archive as a single skill.
+
+GitHub Actions checks skill metadata, scripts, ZIP packages, and `npx skills` discovery on push / pull request. Enslop works without a required runtime dependency or mandatory AI vendor. Different agents may follow the same skill instructions differently.
+
+This is a parody/design exercise. Never fabricate testimonials, performance claims, integrations, statistics, or real AI capabilities. Do not make the app technically broken on purpose.

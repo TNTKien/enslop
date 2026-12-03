@@ -1,0 +1,16 @@
+{
+  "name": "enslop",
+  "owner": {
+    "name": "TNTKien"
+  },
+  "plugins": [
+    {
+      "name": "enslop",
+      "source": {
+        "source": "github",
+        "repo": "TNTKien/enslop"
+      },
+      "description": "Enslop UI, Copy, Motion and Max: deliberately generic AI-SaaS aesthetics, safely applied."
+    }
+  ]
+}

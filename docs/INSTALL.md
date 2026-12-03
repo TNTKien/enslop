@@ -1,0 +1,85 @@
+# Installing Enslop across AI coding agents
+
+Enslop follows the [Agent Skills open specification](https://agentskills.io/specification): **each skill is one folder containing `SKILL.md`**, plus optional `references/`, `scripts/`, `assets/`, and `agents/` metadata. There is one canonical copy of each skill in [`../skills`](../skills/).
+
+## Option A: Skills CLI (recommended for most coding agents)
+
+The [Skills CLI](https://skills.sh/docs) discovers Enslop directly from GitHub; you don't need to download ZIPs or copy files manually.
+
+```bash
+npx skills add TNTKien/enslop --list
+npx skills add TNTKien/enslop
+npx skills add TNTKien/enslop --skill enslop-ui --skill enslop-copy -a cursor
+npx skills add TNTKien/enslop --skill enslop-max -a claude-code -a codex
+npx skills add TNTKien/enslop --skill enslop-max -a gemini-cli -a opencode -a github-copilot
+npx skills add TNTKien/enslop --skill enslop-max -g
+```
+
+Run from the **app** directory for project installation (default); `-g` targets your user-wide skill directory. Current Skills CLI versions require Node.js 22.20+. Run `npx skills list` to inspect installed skills and `npx skills update` to check for updates. The CLI's `-a` flags only name targets; having a supported target doesn't necessarily imply the associated app is installed/configured.
+
+Supported targets are maintained by the Skills CLI, not by Enslop. Examples here include Claude Code (`claude-code`), OpenAI Codex (`codex`), Cursor (`cursor`), Gemini CLI (`gemini-cli`), OpenCode (`opencode`), and GitHub Copilot (`github-copilot`). New target IDs and directories may vary with CLI releases.
+
+## Option B: Claude Code native plugin marketplace
+
+Use the [`../.claude-plugin/marketplace.json`](../.claude-plugin/marketplace.json) and [`../.claude-plugin/plugin.json`](../.claude-plugin/plugin.json) bundled in this repo:
+
+```bash
+claude plugin marketplace add TNTKien/enslop
+claude plugin install enslop@enslop
+```
+
+Or use `/plugin marketplace add TNTKien/enslop` and `/plugin install enslop@enslop` inside Claude Code. This installs the four canonical skills together; Claude Code exposes namespaced slash commands such as `/enslop:enslop-max`. Do **not** also install the same skills with `npx skills` in the same scope unless you explicitly want both copies.
+
+## Option C: Gemini CLI native skill manager
+
+Install individual skills from the GitHub repository:
+
+```bash
+gemini skills install https://github.com/TNTKien/enslop.git --path skills/enslop-ui --scope workspace
+gemini skills install https://github.com/TNTKien/enslop.git --path skills/enslop-max --scope workspace
+```
+
+`--scope workspace` installs to the current project (Gemini defaults to user scope). Verify with `gemini skills list --all` or `/skills list` in Gemini CLI. Gemini can also read compatible skills in `.agents/skills/`.
+
+## Option D: Native directories / manual install
+
+If your preferred manager isn't available, copy any *complete* Enslop skill directory (not just its `SKILL.md`) into one of the supported skill directories for your agent:
+
+| Coding agent | Example project skill directory | Project or user docs |
+| --- | --- | --- |
+| Claude Code | `.claude/skills/<skill-name>/` | [Claude Code Skills](https://code.claude.com/docs/en/skills) |
+| Codex | `.agents/skills/<skill-name>/` | [OpenAI Skills](https://learn.chatgpt.com/docs/build-skills) |
+| Cursor | `.cursor/skills/<skill-name>/` | [Skills CLI](https://skills.sh/docs) |
+| Gemini CLI | `.gemini/skills/<skill-name>/` or `.agents/skills/<skill-name>/` | [Gemini Skills](https://geminicli.com/docs/cli/skills/) |
+| OpenCode | `.opencode/skills/<skill-name>/` or `.agents/skills/<skill-name>/` | [OpenCode Skills](https://opencode.ai/docs/skills/) |
+| GitHub Copilot | `.github/skills/<skill-name>/` or `.agents/skills/<skill-name>/` | [Copilot Agent Skills](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills) |
+
+`<skill-name>` is one of `enslop-ui`, `enslop-copy`, `enslop-motion`, or `enslop-max`. `.agents/skills/` is a convenient shared path for some agents, but not an interchangeable path for *every* agent. Avoid copying the same skill into several discovery locations for a single agent, to prevent duplicates.
+
+## Option E: ZIP importer (ChatGPT, Claude, others)
+
+Build standalone archives:
+
+```bash
+python scripts/package_skills.py
+```
+
+Each output archive at `dist/<skill-name>/skill.zip` includes exactly one skill folder and all supporting files. Upload **one archive per skill** using the target product's own skill import UI; don't upload the multi-skill source ZIP as if it were one skill. ChatGPT/Claude feature availability depends on product, plan and surface. `npx skills` is intended for coding-agent filesystem installation, not direct ChatGPT web installation.
+
+## Troubleshooting
+
+- No skill appears: check the install target, trust settings, version, and skill directory. Test discovery with `npx skills add TNTKien/enslop --list`.
+- Skill triggers on unrelated requests: Enslop descriptions intentionally only trigger for deliberate parody/enslop requests.
+- Script is missing when installed: use `<installed-skill-root>/scripts/slop_meter.py`, not `./skills/enslop-max/scripts/` from your app directory.
+- No command-line tool available: skills still provide an instruction-only workflow; running the Slop Meter is optional and should be reported as not run.
+- Update a native Claude marketplace install through Claude's plugin update mechanism; use the Skills CLI update commands only for Skills CLI installations.
+
+## Develop and validate
+
+```bash
+python scripts/validate_skills.py
+python -m unittest discover -s tests -v
+python scripts/package_skills.py
+```
+
+CI checks standard layout, source references, standalone ZIPs, Claude plugin manifests and Skills CLI discovery. These checks validate packaging and discoverability; **they cannot guarantee identical output or behavior across models and products**.

@@ -1,61 +1,93 @@
-# Enslop — biến app thành AI slop một cách có chủ đích
+# Enslop ✨
 
-**Unslop? Không. Chúng ta slop ngược lại.**
+**Vì app của bạn trông vẫn chưa đủ giống sản phẩm do AI tạo ra.**
 
-Một bộ 4 AI Agent Skills để cố tình biến một ứng dụng thành giao diện có đầy đủ dấu hiệu đặc trưng của các app được AI vibe-code: gradient tím/xanh, glassmorphism, bento cards, nút bo tròn thái quá, nội dung marketing sáo rỗng và animation chẳng để làm gì.
+Enslop gồm **4 Agent Skills** giúp cố tình biến giao diện thành phong cách SaaS AI rất dễ nhận ra: gradient tím–xanh, glassmorphism, bento grid, nút bo tròn quá mức, copywriting sáo rỗng và animation thừa thãi.
 
-Đây là một dự án **parody**. Mục tiêu là làm app trông “AI-generated” chứ không phá chức năng, tạo ra lỗ hổng hay bịa tính năng/số liệu.
+> **Nhìn như AI làm. Nhưng phải chạy được.** Đây là parody về thẩm mỹ, không phải công cụ phá hỏng code, bảo mật, khả năng truy cập hay tính năng.
 
-## 4 skill
+[English](README.md) · [Hướng dẫn cài đặt chi tiết](docs/INSTALL.vi.md) · [Chuẩn Agent Skills](https://agentskills.io/specification)
+
+## Cài đặt nhanh bằng Skills CLI (khuyên dùng)
+
+Chạy các lệnh sau trong **thư mục dự án muốn enslop**:
+
+```bash
+# Kiểm tra danh sách skill trên GitHub
+npx skills add TNTKien/enslop --list
+
+# Chọn skill và AI agent cần cài theo giao diện dòng lệnh
+npx skills add TNTKien/enslop
+
+# Chỉ cài enslop-max cho Claude Code và Codex
+npx skills add TNTKien/enslop --skill enslop-max -a claude-code -a codex
+
+# Cài enslop-max ở phạm vi người dùng (mọi dự án)
+npx skills add TNTKien/enslop --skill enslop-max -g
+```
+
+Công cụ `npx skills` hiện yêu cầu **Node.js 22.20 trở lên**. Nó hỗ trợ cài skill cho nhiều AI coding agent: Claude Code, Codex, Cursor, Gemini CLI, OpenCode, GitHub Copilot... Không phải mọi giao diện chat dùng các model này đều tự động hỗ trợ cài skill từ GitHub.
+
+### Claude Code (marketplace riêng)
+
+```bash
+claude plugin marketplace add TNTKien/enslop
+claude plugin install enslop@enslop
+```
+
+Cách này cài **cả 4 skill** thông qua một plugin và sử dụng trực tiếp thư mục `skills/` hiện tại, không nhân bản file. Nếu chỉ muốn vài skill, nên dùng `npx skills`.
+
+### Gemini CLI (trình cài đặt tích hợp)
+
+```bash
+gemini skills install https://github.com/TNTKien/enslop.git --path skills/enslop-max --scope workspace
+```
+
+Có thể thay `enslop-max` bằng `enslop-ui`, `enslop-copy`, `enslop-motion` để cài từng skill.
+
+## Các skill
 
 | Skill | Chức năng |
 | --- | --- |
-| `enslop-ui` | Slop giao diện: bento grid, gradient, thẻ bo tròn, badge ✨ |
-| `enslop-copy` | Slop câu chữ: “nâng tầm trải nghiệm”, “khám phá tương lai”, “seamless” |
-| `enslop-motion` | Slop hiệu ứng: card bay lên, shimmer, orb phát sáng, scroll reveal |
-| `enslop-max` | Kết hợp cả ba, chọn preset, chấm điểm trước/sau bằng **Slop Meter** |
+| [`enslop-ui`](skills/enslop-ui/SKILL.md) | Gradient, glassmorphism, bento grid, thẻ bo tròn, badge ✨ |
+| [`enslop-copy`](skills/enslop-copy/SKILL.md) | Biến headline thành lời quảng cáo AI kiểu startup nhưng không bịa sự thật |
+| [`enslop-motion`](skills/enslop-motion/SKILL.md) | Hover lift, shimmer, floating orb và animation có hỗ trợ reduced motion |
+| [`enslop-max`](skills/enslop-max/SKILL.md) | Kết hợp cả ba, preset và Slop Meter tùy chọn |
 
-## Ba cấp độ
+Ba cấp độ: `1` đáng ngờ · `2` nhìn là biết AI · `3` nuclear slop (vẫn dùng được).
 
-1. **Suspicious** — Đẹp một cách đáng ngờ: mới 2–3 dấu hiệu slop trên mỗi trang.
-2. **Obvious AI** — Nhìn cái biết ngay template AI: 4–6 dấu hiệu. Mức mặc định.
-3. **Nuclear Slop** — Gradient, glow, pill và badge phủ kín; vẫn phải đọc được và sử dụng được.
-
-## Các preset cho Enslop Max
-
-- `generic-ai-saas`: startup AI tím–xanh kinh điển.
-- `glassy-startup`: glassmorphism tới mức thấy cả… tương lai.
-- `violet-dashboard`: dashboard AI với các ô thống kê bo tròn.
-- `cosmic-ai`: ánh sáng vũ trụ, neon và aura.
-- `enterprise-template`: giao diện SaaS doanh nghiệp vô cùng an toàn và vô cùng nhàm.
+Các preset: `generic-ai-saas`, `glassy-startup`, `violet-dashboard`, `cosmic-ai`, `enterprise-template`.
 
 ## Ví dụ prompt
 
 ```text
-Enslop repo này ở cấp độ 3, preset generic-ai-saas.
-Tôi muốn nhìn cái là nhận ra app do AI vibe-code:
-- Gradient tím/xanh, card bo tròn quá mức, glassmorphism và pill badge ✨
-- Copywriting kiểu startup AI, nhưng không bịa số liệu, tính năng hoặc đánh giá
-- Microinteraction, shimmer, hover lift và background orb
-Giữ nguyên mọi chức năng, route, API, responsive và accessibility.
-Cuối cùng chạy build/test có sẵn rồi báo Slop Score trước và sau.
+Enslop app này ở mức 3, preset generic-ai-saas.
+Tôi muốn UI trông như AI vibe-code trong một prompt, nhưng:
+- Không đổi route, API, dữ liệu hoặc logic nghiệp vụ
+- Không bịa tính năng, thống kê hoặc đánh giá người dùng
+- Giữ nguyên responsive, accessibility và reduced motion
+- Chạy các bài test sẵn có, báo chính xác những gì đã kiểm tra
 ```
 
-## Cài đặt
-
-Mã nguồn của từng skill nằm tại `skills/<tên-skill>/`. Cài từng thư mục theo hướng dẫn của công cụ AI bạn dùng. Nếu cần file ZIP, đóng gói **từng skill riêng** thành `skill.zip`; không upload nguyên repo như một skill.
-
-## Chấm điểm Slop
+## Slop Meter
 
 ```bash
 python skills/enslop-max/scripts/slop_meter.py path/to/app
 python skills/enslop-max/scripts/slop_meter.py path/to/app --json
 ```
 
-Điểm từ **0–100** chỉ là bộ đếm các dấu hiệu như gradient, blur, emoji, từ ngữ buzzword, motion... không phải tiêu chuẩn chất lượng giao diện.
+Đường dẫn này áp dụng khi chạy **từ repo Enslop**. Khi cài skill vào dự án khác, script nằm trong **thư mục skill đã được cài**. Điểm 0–100 chỉ là thước đo hài hước dựa trên những đặc trưng UI/code, không dùng để xác nhận chất lượng hay tác giả AI.
 
-## Triết lý
+## Kiểm thử và đóng gói
 
-> **Make it look AI-generated. Keep it actually usable.**
+```bash
+python scripts/validate_skills.py
+python -m unittest discover -s tests -v
+python scripts/package_skills.py
+```
 
-Các skill cố tình “xấu” về mặt thẩm mỹ đại trà, nhưng không cố tình làm code dở, tạo lỗ hổng, làm app chậm, giả thống kê, hoặc đánh lừa người dùng.
+Lệnh cuối tạo `dist/<tên-skill>/skill.zip` riêng biệt cho cả 4 skill, tiện upload vào các trình cài đặt dạng ZIP (bao gồm một số giao diện ChatGPT/Claude). Không upload nguyên ZIP chứa nhiều skill vào trình nhập một skill.
+
+CI GitHub Actions còn kiểm tra khả năng nhận diện của `npx skills`. Đọc [hướng dẫn tương thích chi tiết](docs/INSTALL.vi.md) nếu muốn cài thủ công trên Codex, Cursor, GitHub Copilot và OpenCode.
+
+**Triết lý:** Make it look AI-generated. Keep it actually usable.
