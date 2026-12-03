@@ -29,6 +29,8 @@ Configuration is a JSON object: `specVersion` is `"0.2"`, `archetype`/`preset` a
 
 Optional `pageType` selects a known page type for planning; omit it for mixed/unknown targets and inspect regions individually. Optional `exclude` is an array of target-relative wildcard paths to omit from editing candidates. Honor these exclusions in manual workflows too. Engine exclusions do not change meter scoring coverage.
 
+For an external preset or `presetFile` configuration, read [community-presets.md](community-presets.md). The preset adds a data-only archetype using this catalog's rules and budgets; preserve the user's scope and all constraints. Built-in IDs and aliases continue to work.
+
 ## Archetypes
 
 An archetype has an ID, a recognizable visual direction, copy voice, motion direction, and an ordered list of candidate rule IDs. Existing preset names are the canonical IDs:
@@ -92,3 +94,5 @@ In a plan or final report include:
 - Actual checks, checks not run, and justified departures from intensity targets.
 
 For text-only requests, before/after text is sufficient evidence. For plans without source, label outcomes as planned, not applied. The optional Slop Meter remains a comedic source heuristic; its score is not rule compliance, visual analysis, or proof of AI authorship. Meter/scoring versions are separate from this specification version. Compare only compatible reports and state source coverage and any visual checks not performed.
+
+For a shareable Certified Slop report or reviewer result, follow [certification.md](certification.md). Each specialist records only the tasks/checks it actually handled; Max or the initiating agent combines outcomes for the saved plan. Label third-party or agent-reported checks as such. A badge reports static source signals and does not replace the checklist.

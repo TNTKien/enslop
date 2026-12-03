@@ -84,6 +84,14 @@ class SkillDistributionTests(unittest.TestCase):
                                 [*engine, "report", str(app), "--plan", str(plan), "--json"],
                                 cwd=isolated, text=True, encoding="utf-8"))
                             self.assertLess(after["comparison"]["score_delta"], 0)
+                            self.assertEqual(after["certification"]["quality_status"], "not-reviewed")
+                            badge = subprocess.check_output([*engine, "report", str(app), "--format", "svg"],
+                                                            cwd=isolated, text=True, encoding="utf-8")
+                            self.assertIn("static", badge)
+                            custom = json.loads(subprocess.check_output(
+                                [*engine, "plan", str(app), "--preset-file", str(skill / "references/community-preset.example.json")],
+                                cwd=isolated, text=True, encoding="utf-8"))
+                            self.assertEqual(custom["selection"]["archetype"], "paperclip-productivity")
 
     def test_claude_plugin_reuses_canonical_skills(self):
         plugin = json.loads((ROOT / ".claude-plugin/plugin.json").read_text(encoding="utf-8"))

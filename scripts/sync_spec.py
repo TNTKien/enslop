@@ -8,8 +8,10 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "skills/enslop-max/scripts"))
+from presets import validate_preset
 SKILL_NAMES = ("enslop-ui", "enslop-copy", "enslop-motion", "enslop-max")
-SPEC_FILES = ("slop-specification.md", "slop-catalog.json")
+SPEC_FILES = ("slop-specification.md", "slop-catalog.json", "community-presets.md", "certification.md")
 MODULES = {"ui", "copy", "motion"}
 PAGE_TYPES = {"marketing", "dashboard", "settings", "content", "transaction"}
 SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
@@ -107,7 +109,10 @@ def validate_catalog(data) -> list[str]:
 
 def load_sources(root: Path) -> dict[str, str]:
     sources = {name: (root / "spec" / name).read_text(encoding="utf-8") for name in SPEC_FILES}
+    sources["community-preset.example.json"] = (root / "presets/paperclip-productivity.json").read_text(encoding="utf-8")
     errors = validate_catalog(json.loads(sources["slop-catalog.json"]))
+    if not errors:
+        validate_preset(json.loads(sources["community-preset.example.json"]), json.loads(sources["slop-catalog.json"]))
     if not sources["slop-specification.md"].strip():
         errors.append("Specification instructions must not be empty")
     if errors:

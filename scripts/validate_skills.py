@@ -13,6 +13,10 @@ import sys
 from sync_spec import SKILL_NAMES, sync
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "skills/enslop-max/scripts"))
+from enslop import read_json
+from presets import validate_preset
+from slop_meter import load_catalog
 SKILLS_DIR = ROOT / "skills"
 EXPECTED = set(SKILL_NAMES)
 NAME_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -43,6 +47,17 @@ def check_references(folder: Path) -> list[str]:
 
 def check() -> list[str]:
     errors: list[str] = sync(check_only=True)
+    try:
+        catalog = load_catalog()
+        ids = set()
+        for path in sorted((ROOT / "presets").glob("*.json")):
+            preset, _ = read_json(path)
+            validate_preset(preset, catalog)
+            if preset["id"] in ids or path.stem != preset["id"]:
+                errors.append(f"Preset file {path.name} must have a unique matching ID")
+            ids.add(preset["id"])
+    except (OSError, ValueError) as exc:
+        errors.append(f"Invalid community preset: {exc}")
     found = {p.name for p in SKILLS_DIR.iterdir() if p.is_dir()} if SKILLS_DIR.is_dir() else set()
     if found != EXPECTED:
         errors.append(f"Expected exactly {sorted(EXPECTED)} skills; found {sorted(found)}")

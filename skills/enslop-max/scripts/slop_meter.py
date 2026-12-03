@@ -196,7 +196,7 @@ def recommend(catalog, chosen, rules, scan):
     return recommendations
 
 
-def analyze(path: Path, *, archetype=None, intensity=None, scope=None, page_type=None, overrides=None) -> dict:
+def analyze(path: Path, *, archetype=None, intensity=None, scope=None, page_type=None, overrides=None, catalog=None) -> dict:
     path = Path(path).expanduser()
     if not path.exists():
         raise ValueError(f"Source path does not exist: {path}")
@@ -205,7 +205,7 @@ def analyze(path: Path, *, archetype=None, intensity=None, scope=None, page_type
     path = path.resolve()
     if not path.is_dir() and (not path.is_file() or path.suffix.lower() not in EXTENSIONS):
         raise ValueError("Source target must be a directory or a supported web source file")
-    catalog = load_catalog()
+    catalog = load_catalog() if catalog is None else catalog
     chosen = selection(catalog, archetype, intensity, scope, page_type, overrides)
     rules = [{"id": r["id"], "module": r["module"], "matches": 0, "matched_files": 0, "evidence": []}
              for r in catalog["rules"]]

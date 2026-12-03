@@ -1,0 +1,12 @@
+{
+  "preset_version": "1.0",
+  "specVersion": "0.2",
+  "id": "paperclip-productivity",
+  "name": "Paperclip Productivity Suite",
+  "author": "Enslop maintainers",
+  "description": "A contribution example: office stationery elevated into a suspiciously polished productivity platform.",
+  "ui": "Warm ivory canvas, ink-blue headings, lavender index cards, giant rounded corners and small decorative paperclip or sparkle accents. Preserve real data and reading surfaces.",
+  "copy": "Make existing organization features sound like a seamless workspace. Keep actions literal, preserve locale, and never imply nonexistent AI or team capabilities.",
+  "motion": "A modest card hover lift and short chrome entrance. Keep the shared intensity limits and reduced-motion fallback; no ambient loops by default.",
+  "rules": ["maximize-border-radius", "unnecessary-sparkles", "prefer-purple-gradient", "prefer-bento-layout", "inflate-marketing-copy", "inject-ai-buzzwords", "hover-lift", "entrance-reveal"]
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enslop 0.4: audit, plan, prepare an agent handoff, and report source changes."""
+"""Enslop: Making artificial intelligence look artificial again."""
 
 from __future__ import annotations
 
@@ -13,12 +13,15 @@ import sys
 
 if __package__:
     from . import slop_meter as meter
+    from . import certification, presets
 else:
     import slop_meter as meter
+    import certification
+    import presets
 
-VERSION = "0.4.0"
+VERSION = "1.0.0"
 MANIFEST_VERSION = "0.4"
-CONFIG_KEYS = {"specVersion", "archetype", "preset", "intensity", "scope", "rules", "pageType", "exclude",
+CONFIG_KEYS = {"specVersion", "archetype", "preset", "presetFile", "intensity", "scope", "rules", "pageType", "exclude",
                "locale", "protectedAreas", "avoidFakeClaims", "respectReducedMotion", "preserveFunctionality", "$schema_note"}
 REQUEST_KEYS = {"archetype", "preset", "intensity", "scope", "rules", "pageType", "exclude"}
 PROTECTED = {"api", "auth", "authentication", "payment", "payments", "billing", "legal", "security", "migrations"}
@@ -64,7 +67,7 @@ def validate_options(data, catalog, *, config=False):
         raise ValueError("Unknown configuration/options: " + ", ".join(sorted(unknown)))
     if "specVersion" in data and data["specVersion"] != catalog["specVersion"]:
         raise ValueError("Unsupported specVersion; use 0.2")
-    for field in ("archetype", "preset", "pageType", "locale", "$schema_note"):
+    for field in ("archetype", "preset", "presetFile", "pageType", "locale", "$schema_note"):
         if field in data and (not isinstance(data[field], str) or not data[field].strip()):
             raise ValueError(f"{field} must be a nonempty string")
     if "archetype" in data and "preset" in data and data["archetype"] != data["preset"]:
@@ -88,7 +91,7 @@ def validate_options(data, catalog, *, config=False):
                     data.get("scope"), data.get("pageType"), data.get("rules"))
 
 
-def load_configuration(target: Path, catalog, config_path=None, no_config=False):
+def load_configuration(target: Path, catalog, config_path=None, no_config=False, *, validate=True):
     root = target if target.is_dir() else target.parent
     path = Path(config_path).expanduser() if config_path is not None else root / "enslop.config.json"
     if no_config:
@@ -96,7 +99,10 @@ def load_configuration(target: Path, catalog, config_path=None, no_config=False)
     if config_path is None and not path.exists() and not path.is_symlink():
         return {}, {"path": None, "sha256": None}
     data, digest = read_json(path)
-    validate_options(data, catalog, config=True)
+    if not isinstance(data, dict):
+        raise ValueError("Configuration must be a JSON object")
+    if validate:
+        validate_options(data, catalog, config=True)
     return data, {"path": path.resolve().as_posix(), "sha256": digest}
 
 
@@ -117,9 +123,9 @@ def resolve(catalog, config, requested):
     return chosen, constraints
 
 
-def audit(target, chosen):
+def audit(target, chosen, catalog=None):
     return meter.analyze(target, archetype=chosen["archetype"], intensity=chosen["intensity"], scope=chosen["scope"],
-                         page_type=chosen["page_type"], overrides=chosen["rules"])
+                         page_type=chosen["page_type"], overrides=chosen["rules"], catalog=catalog)
 
 
 def exclusion_reason(file, constraints):
@@ -132,9 +138,9 @@ def exclusion_reason(file, constraints):
     return None
 
 
-def make_plan(target, catalog, config, config_info, requested):
+def make_plan(target, catalog, config, config_info, requested, preset_info=None):
     chosen, constraints = resolve(catalog, config, requested)
-    report = audit(target, chosen)
+    report = audit(target, chosen, catalog)
     if not report["scan"]["complete"] or not report["scanned_files"]:
         raise ValueError("Planning needs a complete, nonempty source scan; run audit to inspect omissions")
     editable, excluded = [], []
@@ -190,6 +196,8 @@ def make_plan(target, catalog, config, config_info, requested):
             "selection": chosen, "direction": {key: archetype[key] for key in ["name", *chosen["scope"]]},
             "constraints": constraints, "editable_files": editable, "excluded_files": excluded,
             "tasks": tasks, "skipped_rules": skipped, "checks": CHECKS, "baseline": report}
+    if preset_info:
+        plan["preset_source"] = preset_info
     plan["plan_id"] = meter.fingerprint(plan)
     return plan
 
@@ -197,7 +205,7 @@ def make_plan(target, catalog, config, config_info, requested):
 def read_plan(path):
     plan, _ = read_json(Path(path), limit=10_000_000)
     if (not isinstance(plan, dict) or plan.get("manifest_version") != MANIFEST_VERSION
-            or plan.get("engine_version") != VERSION or plan.get("status") != "planned"):
+            or plan.get("engine_version") not in ("0.4.0", VERSION) or plan.get("status") != "planned"):
         raise ValueError("Expected a v0.4 plan manifest with status planned")
     payload = {key: value for key, value in plan.items() if key != "plan_id"}
     if plan.get("plan_id") != meter.fingerprint(payload):
@@ -207,7 +215,7 @@ def read_plan(path):
     return plan
 
 
-def verify_plan_context(plan, target, config_info, catalog, config):
+def verify_plan_context(plan, target, config_info, catalog, config, preset_info=None):
     expected_target = {"path": target.resolve().as_posix(), "kind": "directory" if target.is_dir() else "file"}
     if plan.get("target") != expected_target or plan.get("config") != config_info:
         raise ValueError("Plan target or configuration changed; use the original config or regenerate the plan")
@@ -216,6 +224,8 @@ def verify_plan_context(plan, target, config_info, catalog, config):
         raise ValueError("Plan selection/constraints are invalid; regenerate the plan")
     if plan["baseline"].get("catalog_sha256") != meter.fingerprint(catalog):
         raise ValueError("Plan catalog changed; regenerate the plan")
+    if plan.get("preset_source") != preset_info:
+        raise ValueError("Plan preset file changed; reuse the original preset or regenerate the plan")
     return chosen
 
 
@@ -223,6 +233,7 @@ def prepare_handoff(plan):
     return {"handoff_version": MANIFEST_VERSION, "engine_version": VERSION,
             "status": "awaiting-agent" if plan["tasks"] else "no-changes", "source_modified": False,
             "plan_id": plan["plan_id"], "target": plan["target"], "selection": plan["selection"],
+            "preset_source": plan.get("preset_source"),
             "direction": plan["direction"], "constraints": plan["constraints"], "editable_files": plan["editable_files"],
             "excluded_files": plan["excluded_files"], "skipped_rules": plan["skipped_rules"],
             "tasks": plan["tasks"], "checks": plan["checks"],
@@ -278,7 +289,7 @@ def write_output(text, format, path):
             sys.stdout.reconfigure(encoding="utf-8")
         sys.stdout.write(text)
         return
-    suffix = {"json": ".json", "markdown": ".md", "text": ".txt"}[format]
+    suffix = {"json": ".json", "markdown": ".md", "text": ".txt", "svg": ".svg"}[format]
     if path.suffix.lower() != suffix:
         raise ValueError(f"Output for {format} must end in {suffix}")
     with path.open("x", encoding="utf-8", newline="\n") as stream:
@@ -289,6 +300,8 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", action="version", version=f"enslop {VERSION}")
     commands = parser.add_subparsers(dest="command", required=True)
+    preset_command = commands.add_parser("validate-preset", help="Validate a local community preset without modifying it")
+    preset_command.add_argument("preset_file", type=Path)
     for name in ("audit", "plan", "apply", "report"):
         command = commands.add_parser(name, help={"audit": "Measure source signals", "plan": "Create an agent transformation plan",
                                                   "apply": "Validate a plan and prepare an agent handoff (no source edits)",
@@ -299,6 +312,7 @@ def main(argv=None):
         configs.add_argument("--no-config", action="store_true")
         command.add_argument("--archetype")
         command.add_argument("--preset", help="Compatibility alias for archetype")
+        command.add_argument("--preset-file", type=Path, help="Load one data-only community preset")
         command.add_argument("--intensity", type=int, choices=(1, 2, 3))
         command.add_argument("--scope", "--only", nargs="+", choices=("ui", "visual", "copy", "motion"))
         command.add_argument("--page-type", choices=("marketing", "dashboard", "settings", "content", "transaction"))
@@ -306,7 +320,7 @@ def main(argv=None):
         command.add_argument("--exclude", action="append", default=[], help="Exclude edit candidates; source scoring still scans all eligible files")
         formats = command.add_mutually_exclusive_group()
         formats.add_argument("--json", dest="format", action="store_const", const="json")
-        formats.add_argument("--format", choices=("json", "markdown", "text"))
+        formats.add_argument("--format", choices=("json", "markdown", "text", "svg") if name == "report" else ("json", "markdown", "text"))
         command.set_defaults(format="json" if name == "plan" else "markdown" if name == "apply" else "text")
         command.add_argument("--output", type=Path)
         if name in ("apply", "report"):
@@ -314,14 +328,33 @@ def main(argv=None):
             source.add_argument("--plan", type=Path, help="Reuse a saved JSON plan")
             if name == "report":
                 source.add_argument("--baseline", type=Path, help="Compare with a meter 0.3 JSON baseline")
+                command.add_argument("--result", type=Path, help="Attach reviewer-reported outcomes for --plan")
     args = parser.parse_args(argv)
     try:
+        if args.command == "validate-preset":
+            preset, _ = read_json(args.preset_file)
+            presets.validate_preset(preset, meter.load_catalog())
+            print(f"OK: community preset {preset['id']}")
+            return 0
         target = args.path.expanduser()
         if not target.exists() or meter.is_link(target):
             raise ValueError("Target must exist and cannot be a link")
         target = target.resolve()
         catalog = meter.load_catalog()
-        config, config_info = load_configuration(target, catalog, args.config, args.no_config)
+        config, config_info = load_configuration(target, catalog, args.config, args.no_config, validate=False)
+        preset_info = None
+        preset_path = args.preset_file
+        if preset_path is None and "presetFile" in config:
+            if not isinstance(config["presetFile"], str) or not config["presetFile"].strip():
+                raise ValueError("presetFile must be a nonempty local path")
+            preset_path = Path(config_info["path"]).parent / config["presetFile"]
+        if preset_path is not None:
+            preset_path = preset_path.expanduser()
+            preset, digest = read_json(preset_path)
+            catalog = presets.extend_catalog(catalog, preset)
+            preset_info = {"path": preset_path.resolve().as_posix(), "sha256": digest, "id": preset["id"],
+                           "author": preset["author"], "preset_version": preset["preset_version"]}
+        validate_options(config, catalog, config=True)
         requested = {key: value for key, value in {"archetype": args.archetype, "preset": args.preset,
                      "intensity": args.intensity, "scope": args.scope, "pageType": args.page_type}.items() if value is not None}
         overrides = {}
@@ -335,30 +368,40 @@ def main(argv=None):
         if args.exclude:
             requested["exclude"] = args.exclude
         plan_path = getattr(args, "plan", None)
+        plan = None
         if plan_path:
             if requested:
                 raise ValueError("A saved plan already fixes selection; regenerate it to change flags")
             plan = read_plan(plan_path)
-            chosen = verify_plan_context(plan, target, config_info, catalog, config)
+            chosen = verify_plan_context(plan, target, config_info, catalog, config, preset_info)
             if args.command == "apply":
-                fresh = make_plan(target, catalog, config, config_info, plan["requested"])
+                fresh = make_plan(target, catalog, config, config_info, plan["requested"], preset_info)
+                # Preserve reusable 0.4 plans; engine release version is not a contract change.
+                fresh["engine_version"] = plan["engine_version"]
+                fresh["plan_id"] = meter.fingerprint({k: v for k, v in fresh.items() if k != "plan_id"})
                 if fresh != plan:
                     raise ValueError("Plan is stale or edited; source changed. Regenerate it with enslop plan")
                 artifact = prepare_handoff(fresh)
             else:
-                artifact = audit(target, chosen)
+                artifact = audit(target, chosen, catalog)
                 artifact["comparison"] = meter.compare_reports(artifact, plan["baseline"])
         elif args.command in ("plan", "apply"):
-            plan = make_plan(target, catalog, config, config_info, requested)
+            plan = make_plan(target, catalog, config, config_info, requested, preset_info)
             artifact = plan if args.command == "plan" else prepare_handoff(plan)
         else:
             chosen, _ = resolve(catalog, config, requested)
-            artifact = audit(target, chosen)
+            artifact = audit(target, chosen, catalog)
             if getattr(args, "baseline", None):
                 baseline, _ = read_json(args.baseline, 5_000_000)
                 artifact["comparison"] = meter.compare_reports(artifact, baseline)
-        output = (meter.render_report(artifact, args.format) if args.command in ("audit", "report")
-                  else render_artifact(artifact, args.format))
+        if args.command in ("audit", "report") and preset_info:
+            artifact["preset_source"] = preset_info
+        if args.command == "report":
+            result = read_json(args.result, 5_000_000)[0] if args.result else None
+            artifact["certification"] = certification.summarize(artifact, plan, result)
+            output = certification.render_report(artifact, args.format)
+        else:
+            output = meter.render_report(artifact, args.format) if args.command == "audit" else render_artifact(artifact, args.format)
         write_output(output, args.format, args.output)
     except (OSError, ValueError) as exc:
         parser.error(str(exc))

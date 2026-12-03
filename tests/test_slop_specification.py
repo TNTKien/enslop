@@ -78,6 +78,7 @@ class BundleTests(unittest.TestCase):
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
         shutil.copytree(ROOT / "spec", self.root / "spec")
+        shutil.copytree(ROOT / "presets", self.root / "presets")
         shutil.copytree(ROOT / "skills", self.root / "skills", ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
 
     def snapshot(self):
@@ -111,6 +112,13 @@ class BundleTests(unittest.TestCase):
     def test_invalid_source_cannot_replace_bundles(self):
         source = self.root / "spec/slop-catalog.json"
         source.write_text('{"specVersion": "broken"}', encoding="utf-8")
+        before = self.snapshot()
+        self.assertTrue(sync(self.root))
+        self.assertEqual(self.snapshot(), before)
+
+    def test_invalid_preset_example_cannot_replace_bundles(self):
+        source = self.root / "presets/paperclip-productivity.json"
+        source.write_text('{"preset_version": "broken"}', encoding="utf-8")
         before = self.snapshot()
         self.assertTrue(sync(self.root))
         self.assertEqual(self.snapshot(), before)
